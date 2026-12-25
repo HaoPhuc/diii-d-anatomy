@@ -71,7 +71,7 @@
 
   // ---------- Magnets ----------
   part('fcoils','Field-shaping coils (F1 to F9)','field',18,'#d9a441','18 ring coils close around the vessel. Each has its own current, so one machine can make very different plasma shapes.',[
-    ['Coils','18, nine above and nine below','S3'],['Turns, F1 to F5 and F8','58','S1'],['Turns, F6, F7 and F9','55','S1'],['Positions','Corner points from a file','S1'],
+    ['Coils','18','S3'],['Arrangement','F1A to F9A above, F1B to F9B below','S3'],['Turns, F1 to F5 and F8','58','S1'],['Turns, F6, F7 and F9','55','S1'],['Positions','Corner points from a file','S1'],
     ['Smallest gap to the vessel','F1 to F4: 0.927 − 0.888 = 0.039 m',d],['Largest current here','F7B, −285 kA-turns in shot 147131','S2'],['Centring on the toroidal coil','Within 1 cm','S3'],
     ['Slant of F7, this file','R 2.31 to 2.50 m at the lower edge, 2.25 to 2.44 m at the upper edge','S1']
   ],'They sit inside the toroidal coil. That keeps them near the plasma, where a modest current has a strong effect. Currents in the same direction as the plasma current attract the plasma, opposite currents repel it (Ampère). We checked the listed currents: together with the plasma they give the published edge to within 0.1% of the flux.','spec');
@@ -110,7 +110,7 @@
   // ---------- Vessel and structure ----------
   part('vessel','Vacuum vessel','boundary',6,'#9babbc','A closed metal ring that holds the vacuum. It has no electrical break around the ring.',[
     ['Material','Inconel 625',['S4','S5']],['Wall, most of the vessel','Double, 1.5 in (38 mm) in total','S4'],['Wall, outer midplane band','Solid, 1 in (25.4 mm)','S4'],['Cooling channels','120, in 60 circuits','S4'],
-    ['Bake temperature','350 °C','S5'],['Wall temperature, design','400 °C','S4'],['Outline','Corner points from a file','S1'],['Sectors drawn','6, for viewing only',a]
+    ['Bake temperature','350 °C','S5'],['Wall temperature, design','400 °C','S4'],['Outline','Corner points from a file','S1'],['Volume and weight',null,u],['Sectors drawn','6, for viewing only',a]
   ],'The outline is the one-piece wall used for magnetic calculations. The real vessel is one continuous ring. The coils also heat it: 21 Hz current in the ohmic heating coil warms the wall for baking.','spec');
   sheet('vessel','Vessel wall',[['Skins','0.125 in (3.2 mm)','S4'],['Corrugation between the skins','0.090 in (2.3 mm)','S4'],['Presentation','Filled solid at the cut',a]],'Water or hot air flows through the corrugation.');
 
@@ -140,7 +140,7 @@
     ['Beamlines','4, at 30°, 150°, 210° and 330°','S3'],['Ion sources','2 per beamline','S4'],['Energy, 1988','80 keV','S4'],['Delivered power per source, 1988','About 2 MW with deuterium','S4'],
     ['Energy range, 2021','60 to 81 keV','S11'],['Box size and aim drawn','Illustrative',a],['Tangency radius',null,u]
   ],'The angles run clockwise from above in the model. That direction is a drawing convention here. The 150° box can tilt its beams down by up to 16.4° since 2011. The 210° box was turned around in 2006 and can be steered since 2019. It is drawn facing the other way.');
-  sheet('nbi','Beam box',[['Size drawn','2.6 m across, 3.8 m high',a],['Inside','Not drawn',a]],'Ions that stay charged are removed here. Only neutral atoms reach the torus.');
+  sheet('nbi','Beam box',[['Size drawn','2.1 m across, 3.1 m high',a],['Inside','Not drawn',a]],'Ions that stay charged are removed here. Only neutral atoms reach the torus.');
   sheet('nbi','Beam duct',[['Path drawn','Port, valve gap, box',a]],'Also called the drift duct.');
   sheet('nbi','Ion sources',[['Number','2 per box','S4'],['Shape drawn','Simplified',a]],'Each source makes ions and accelerates them.');
   sheet('nbi','Beam box stand',[['Shape drawn','Four legs and a ring',a]],'The real stand is not in the sources opened here.');

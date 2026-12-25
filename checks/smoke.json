@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "JET",
+      "name": "DIII-D",
       "w": 1366,
       "h": 768,
       "reduced": true,
@@ -175,11 +175,11 @@
         {
           "jsFile": [
             "common.js",
-            "jet.js"
+            "d3d.js"
           ]
         },
         {
-          "shot": "jet-sector"
+          "shot": "d3d-shape"
         }
       ]
     },

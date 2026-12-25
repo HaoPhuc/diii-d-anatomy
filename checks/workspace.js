@@ -23,12 +23,12 @@ for(const theme of ['greyscale','blueprint','dark','lab']){
 }
 by('tsDocs').onclick();
 const guide=await (await fetch(by('tsDocs').href)).text();
-ok(guide.includes('JET')&&guide.includes('ITER-like wall')&&guide.includes('Tile 5 lamellae')&&guide.includes('Awaiting owner data')&&!guide.includes('SPM1'),'downloaded guide uses JET evidence and preserves gaps');
+ok(guide.includes('DIII-D')&&guide.includes('April 2022')&&guide.includes('Negative triangularity')&&guide.includes('Awaiting owner data')&&!/SPM1|JET with|WEST/.test(guide),'downloaded guide uses DIII-D evidence and preserves gaps');
 for(const id of ['bSettings','bVoice','bHand','bHelp','tSources']){
  click(id);ok(by('dialog').open&&by('contents').children.length,id+' opens without hardware access');click('closeDialog');
 }
 click('bFind');by('search').value='divertor';by('search').dispatchEvent(new Event('input'));
-ok(document.querySelector('[data-part=divertor]'),'component search finds the divertor');
+ok(document.querySelector('[data-part=lowerDivertor]'),'component search finds the divertor');
 by('search').value='';by('search').dispatchEvent(new Event('input'));
 by('compFilter').value='field';by('compFilter').dispatchEvent(new Event('change'));
 ok(document.querySelectorAll('#list .tg').length===1 && document.querySelector('[data-part=tf]'),'group filter limits the tree');
@@ -49,7 +49,7 @@ click('instKit');await settle();const kit=A.linkOf();A.closeInstall();await sett
 ok(A.install.open&&kit.startsWith('#install='),'a link reopens Install');
 by('tsExplore').click();await settle();ok(!A.install.open&&by('install').hidden,'Study returns to the model');
 click('tRun');by('inspBody').querySelectorAll('button.primary')[5].click();await settle();
-ok(A.iso.part==='divertor' && A.iso.apart && by('record').isConnected,'Run guide reaches the open divertor');
-click('bSheets');A.keep('Tile 5 carrier');await settle();
+ok(A.iso.part==='lowerDivertor' && by('record').isConnected,'Run guide reaches the lower divertor');
+click('bSheets');A.keep('Shelf tiles');await settle();
 ok(document.querySelector('#hud .sheet')?.offsetWidth>0,'keeping a sheet brings the sheet back into view');
 return out;

@@ -57,7 +57,7 @@
     // S3: six sections of about 60 degrees, 1.6 m high, at R 3.2 m. The toroidal places are an assumption.
     ccoil:{R:320,hz:80,span:58,sec:5,first:45},
     // Beam boxes at 30, 150, 210 and 330 degrees (S3), machine angles run clockwise from above. The aim is an assumption.
-    beam:{Rt:95,s0:430,s1:690,r:130,h:190,split:3},
+    beam:{Rt:95,s0:415,s1:625,r:105,h:155,split:3},
     beams:[[330,-1,'Beamline 30°'],[210,-1,'Beamline 150°'],[150,1,'Beamline 210°'],[30,-1,'Beamline 330°']],
     ec:{outside:[0,60,120,180],top:[90,180]},
     helicon:{deg:90,span:38,z:39,h:21,tilt:14},
@@ -483,7 +483,7 @@
         const f=Q.face+Q.gasket+Q.ft;
         const neck=duct([[f,Q.hy,Q.hz],[f+26,Q.hy+2,Q.hz]],2.4);
         add(pc,merge([neck,put(merge([duct([[f+34,22,30],[s0+r*.2,30,38]],2.4),flange(f+30,5,34,42,[22,30])]))]),'steel','Beam duct');
-        const src=[-1,1].map(e=>{const m=shift(0,0,0).multiply(new THREE.Matrix4().makeRotationZ(e*B.split*DEG)),g=[cyl(27,c+r*.86,c+r+34,0,0),cyl(33,c+r+34,c+r+40,0,0),cyl(24,c+r+40,c+r+96,0,0),cyl(30,c+r+96,c+r+104,0,0)];const t=e*34;return g.map(q=>q.translate(-c,0,0).applyMatrix4(m).translate(c,t,0))});
+        const src=[-1,1].map(e=>{const m=new THREE.Matrix4().multiply(new THREE.Matrix4().makeRotationZ(e*B.split*DEG)),g=[cyl(22,c+r*.86,c+r+26,0,0),cyl(27,c+r+26,c+r+31,0,0),cyl(19,c+r+31,c+r+78,0,0),cyl(24,c+r+78,c+r+84,0,0)];const t=e*30;return g.map(q=>q.translate(-c,0,0).applyMatrix4(m).translate(c,t,0))});
         add(pc,put(merge(src.flat())),'steel2','Ion sources');
         add(pc,put(merge([-1,1].flatMap(y=>[-1,1].map(x=>box(c+x*r*.62-7,c+x*r*.62+7,y*r*.62-7,y*r*.62+7,-330,-B.h+34))).concat([arc(rect(r*.5,r*.96,-B.h*.9-8,-B.h*.9),0,360,48).translate(c,0,0)]))),'graphite','Beam box stand');
       }

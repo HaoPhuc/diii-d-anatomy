@@ -19,7 +19,7 @@ A.setMode('cut');await settle();
 // Picking. Sweep the view: every part can be picked from home (the smallest needs near-miss picking).
 const c = document.querySelector('canvas').getBoundingClientRect(), seen = new Set();
 for (let y = c.top + 4; y < c.bottom; y += 6) for (let x = c.left + 4; x < c.right; x += 6) { const h = A.pickAt(x, y); if (h) seen.add(h.part); }
-ok(seen.has('core')&&seen.has('plasma')&&seen.has('tf')&&seen.has('divertor'), 'key systems picked in cutaway: '+[...seen].join(', '));
+ok(seen.has('fcoils')&&seen.has('plasma')&&seen.has('tf')&&seen.has('ecoil'), 'key systems picked in cutaway: '+[...seen].join(', '));
 for(const part of D.PARTS.filter(p=>!seen.has(p.id))){
   A.inspect(part.id); await settle();
   for(let y=c.top+4;y<c.bottom&&!seen.has(part.id);y+=5)for(let x=c.left+4;x<c.right;x+=5){

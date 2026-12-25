@@ -1,5 +1,5 @@
 {
-  "entry": "JET.html",
+  "entry": "DIII-D.html",
   "localFile": true,
   "scenarios": [
     {
@@ -18,7 +18,7 @@
         {
           "jsFile": [
             "common.js",
-            "jet.js"
+            "d3d.js"
           ]
         }
       ]

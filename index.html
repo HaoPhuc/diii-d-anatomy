@@ -978,6 +978,8 @@ function bounds(list,at=goal,sub=null){
  }
  return out;
 }
+// In Cutaway the frame closes in on the torus. The beam boxes may run off the edge.
+const frameMachine=()=>frameParts(state.cut&&!state.explode?pieces.filter(p=>p.userData.part!=='nbi'):pieces,1.08);
 function frameParts(list,pad,sub=null){
  const {right,up,dir}=basis(goal.az,goal.el),b=bounds(list,goal,sub),ins=insets();
  const size=b.getSize(new V3()),c=b.getCenter(new V3());
@@ -1027,7 +1029,7 @@ function homeView(cut = false) {
   goal.az = HOME.az; goal.el = HOME.el;
   // Home frames where the pieces are headed (exploded or not); the line fade keeps the assembled zoom as its yardstick.
 
-  frameParts(pieces,1.08);
+  frameMachine();
   if (!state.explode) home.zoom = goal.zoom;
   if (cut) setTo(view, goal); else startGlide(0.8);
 }
@@ -1168,13 +1170,13 @@ function setExplode(on,frame=true) {
   $('spreadWrap').hidden = !state.explode;
   announce(state.explode ? 'Exploded' : 'Assembled');
   // An explicit action may move the camera; once the user has turned the view, it stays where they put it.
-  if (iso.part) frameIsolated(0.6); else if (frame&&homed) {frameParts(pieces,1.08);startGlide(.8)}
+  if (iso.part) frameIsolated(0.6); else if (frame&&homed) {frameMachine();startGlide(.8)}
   dirty = true;
 }
 function setSpread(v) {
   v = clamp(+v, 0.4, 2.5);
   if (iso.apart) { iso.apartSpread = v; $('sApart').value = v; $('oApart').textContent = v.toFixed(1)+'×'; frameIsolated(0.4); }
-  else { state.spread = v; $('sSpread').value = v; $('oSpread').textContent = `${v.toFixed(1)}×`; if (homed && !iso.part) {frameParts(pieces,1.08);startGlide(.5)} }
+  else { state.spread = v; $('sSpread').value = v; $('oSpread').textContent = `${v.toFixed(1)}×`; if (homed && !iso.part) {frameMachine();startGlide(.5)} }
   dirty = true;
 }
 function frameIsolated(dur = 0, delay = 0) {
@@ -1209,7 +1211,7 @@ function endInspect() {
   Object.assign(iso, { part: null, focus: null, apart: false, step: null, pins: [], hot: null, history: [] });
   state.select = was;
   refreshPieces(); refreshLit(); renderIsobar(); renderList(); renderRecord();
-  if (iso.saved) { const {az,el}=goal;setTo(goal, iso.saved);if(az!==goal.az||el!==goal.el){goal.az=az;goal.el=el;frameParts(pieces,1.08);} startGlide(1.2); }focusRecord();
+  if (iso.saved) { const {az,el}=goal;setTo(goal, iso.saved);if(az!==goal.az||el!==goal.el){goal.az=az;goal.el=el;frameMachine();} startGlide(1.2); }focusRecord();
   announce('Back to the assembly');
 }
 function setFocus(pc) {
@@ -1600,17 +1602,17 @@ function overview(){
 }
 // Cross-section of the shaping: wall, 18 coils and both plasma edges, to scale. The chosen shape is filled.
 function shapeFigure(){
- const box=el('div','shape-figure');box.innerHTML='<div class="shape-pick" role="group" aria-label="Plasma shape">'+Object.entries(SHAPES).map(([id,x])=>'<button type="button" data-shape="'+id+'">'+x.name+'</button>').join('')+'</div><svg viewBox="0 0 360 418" role="img"></svg><p class="shape-key"><i class="pull"></i>With the plasma current: pulls the edge closer <i class="push"></i>Against it: pushes the edge away <i class="idle"></i>Under '+IDLE+' kA-turns</p><p class="shape-text"></p>';
+ const box=el('div','shape-figure');box.innerHTML='<div class="shape-pick" role="group" aria-label="Plasma shape">'+Object.entries(SHAPES).map(([id,x])=>'<button type="button" data-shape="'+id+'">'+x.name+'</button>').join('')+'</div><svg viewBox="0 0 360 462" role="img"></svg><p class="shape-key"><i class="pull"></i>With the plasma current: pulls the edge closer <i class="push"></i>Against it: pushes the edge away <i class="idle"></i>Under '+IDLE+' kA-turns</p><p class="shape-text"></p>';
  for(const b of box.querySelectorAll('[data-shape]'))b.onclick=()=>{setPlasma(true);setShape(b.dataset.shape)};
  drawShape(box);return box;
 }
 function drawShape(box){
- const D=MachineGeometry.D,x=SHAPES[state.shape],k=1.24,X=r=>(r-58)*k+46,Y=z=>209-z*k,path=(p,close)=>'M'+p.map(([r,z])=>X(r).toFixed(1)+' '+Y(z).toFixed(1)).join('L')+(close?'Z':'');
+ const D=MachineGeometry.D,x=SHAPES[state.shape],k=1.2,X=r=>(r-58)*k+50,Y=z=>231-z*k,path=(p,close)=>'M'+p.map(([r,z])=>X(r).toFixed(1)+' '+Y(z).toFixed(1)).join('L')+(close?'Z':'');
  const other=SHAPES[state.shape==='pt'?'nt':'pt'];
  let h='<path class="skin" d="'+path(D.vv.outer,1)+path([...D.vv.inner].reverse(),1)+'"/><path class="tile" d="'+path(D.wall,1)+'"/><path class="other" d="'+path(other.edge,1)+'"/><path class="edge" d="'+path(x.edge,1)+'"/>'+x.legs.map(l=>'<path class="leg" d="'+path(l)+'"/>').join('');
  for(const [name,q] of Object.entries(D.fcoils)){
-  const i=x.coils[name],c=q.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]),left=c[0]<100,up=c[1]>0,mid=!left&&c[0]<200,txt=(i>=0?'+':'−')+Math.abs(i).toFixed(0);
-  const lx=left?X(c[0])-7:mid?X(c[0]):X(c[0])+16,ly=mid?Y(c[1])+(up?-13:22):Y(c[1])+4;
+  const i=x.coils[name],c=q.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]),left=c[0]<105,up=c[1]>0,mid=!left&&c[0]<200,txt=(i>=0?'+':'−')+Math.abs(i).toFixed(0);
+  const lx=left?X(c[0])-(+name[1]===5?13:7):mid?X(c[0]):X(c[0])+(+name[1]===7?20:15),ly=mid?Y(c[1])+(up?-13:22):Y(c[1])+4;
   h+='<g class="coil '+coilSide(name)+'"><path d="'+path(q,1)+'"/><text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+(left?'end':mid?'middle':'start')+'">'+name.slice(1)+' '+txt+'</text><title>'+name+': '+txt+' kA-turns</title></g>';
  }
  const svg=box.querySelector('svg');svg.innerHTML=h;svg.setAttribute('aria-label',x.name+'. Coil currents in kA-turns, plus with the plasma current: '+Object.entries(x.coils).map(([n,i])=>n+' '+i.toFixed(0)).join(', ')+'.');
@@ -1687,7 +1689,7 @@ function showPane(tab){
 function preset(v){
  const angles={iso:[HOME.az,HOME.el],front:[-90,0],right:[0,0],back:[90,0],left:[180,0],top:[-90,89.99],bottom:[-90,-89.99]};
  [goal.az,goal.el]=angles[v];touched=true;
- if(iso.part)frameIsolated(.6);else{frameParts(pieces,1.08);startGlide(.6)}
+ if(iso.part)frameIsolated(.6);else{frameMachine();startGlide(.6)}
 }
 function fold(which,on){
  app.classList.toggle('fold-'+which,on);
@@ -2130,7 +2132,7 @@ function applyLink(hash) {
   if(q.has('install')){openInstall(q.get('install'),q.has('pick')?q.get('pick').split(','):null);linkKey=[true,install.joint,null,null,null].join('|');return}
   closeInstall();
   setPlasma(q.get('plasma')!=='0');setShape(SHAPES[q.get('shape')]?q.get('shape'):'pt');setCurrents(q.get('coils')==='1');state.cut=q.get('cut')==='1'; setExplode(q.has('explode'));setGhost(q.get('ghost')!=='0');
-  if (q.has('explode')) {state.spread=clamp(+q.get('explode')||1,.4,2.5);$('sSpread').value=state.spread;$('oSpread').textContent=state.spread.toFixed(1)+'×';if(!q.has('part'))frameParts(pieces,1.08)}
+  if (q.has('explode')) {state.spread=clamp(+q.get('explode')||1,.4,2.5);$('sSpread').value=state.spread;$('oSpread').textContent=state.spread.toFixed(1)+'×';if(!q.has('part'))frameMachine()}
   const part = q.get('part');
   if (part && partById.has(part)) {
     const list = piecesOf.get(part), w = q.get('piece');

@@ -1,4 +1,4 @@
-// The colour follows the camera frame cited in data.js: a pink edge, brightest near the divertor.
+// The glow is illustrative: a pink edge, brightest near the X-point. Both shapes must render.
 const plasma = A.piecesOf.get('plasma')[0].children[0];
 A.setMode('explode');
 await settle();
@@ -35,4 +35,9 @@ for (const theme of ['greyscale', 'blueprint', 'dark', 'lab']) {
     theme + ' keeps the plasma in inspection');
   if (theme === 'greyscale' || theme === 'lab') checkGlow(theme);
 }
+A.setShape('nt');
+await settle();
+const turned = A.piecesOf.get('plasma')[0].children[1];
+ok(turned.visible && !plasma.visible, 'the reversed D replaces the D');
+checkGlow('Reversed D');
 return out;
