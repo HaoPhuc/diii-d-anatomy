@@ -1,0 +1,113 @@
+{
+  "families": {
+    "id": "diii-d",
+    "code": null,
+    "name": "Plasma-Shaping Tokamak",
+    "deviceName": "DIII-D",
+    "topology": "spherical",
+    "group": "tokamak",
+    "field": "spherical",
+    "fieldTag": "Copper coils · 18 shaping coils",
+    "accent": "#35e04f",
+    "keyFigure": [
+      "18",
+      "separate shaping coils"
+    ],
+    "hero": "/heroes/hero-diii-d-cutaway.webp",
+    "heroSmall": "/heroes/hero-diii-d-cutaway-900.webp",
+    "heroThumb": "/heroes/hero-diii-d-cutaway-240.webp",
+    "heroAlt": "DIII-D cut open to show the pink plasma inside the vessel, small golden shaping coils around it, brown toroidal coils and blue neutral beam boxes",
+    "heroCaption": "DIII-D · Plasma-shaping tokamak",
+    "status": "Local",
+    "live": false,
+    "external": true,
+    "href": null,
+    "actionLabel": "Open 3D study",
+    "summary": "DIII-D in San Diego has 18 separate shaping coils close to the plasma. The study shows it in April 2022 and switches between two real plasmas, a normal D and a reversed D, with the current in every coil.",
+    "lawson": {
+      "t": 18.1,
+      "n": 3.7e+20,
+      "year": "1997",
+      "source": "arXiv:2505.03834"
+    },
+    "aspect": 1.654,
+    "shortName": "DIII-D"
+  },
+  "devices": {
+    "id": "diii-d",
+    "name": "DIII-D",
+    "kind": "Plasma-shaping tokamak",
+    "topology": "spherical",
+    "sync": false,
+    "url": null,
+    "status": "local",
+    "description": "Anatomy of DIII-D, the tokamak of the DIII-D National Fusion Facility in San Diego, United States, as it stood in April 2022. Open the cutaway, turn the D-shaped plasma around and see which way the current runs in each of the 18 shaping coils. Ports, supports, launchers and beam boxes are schematic. Reference only.",
+    "repo": null,
+    "thumb": "/heroes/hero-diii-d-cutaway-900.webp",
+    "thumbLabel": "DIII-D cut open to show the pink plasma inside the vessel, small golden shaping coils around it, brown toroidal coils and blue neutral beam boxes",
+    "views": {
+      "cutaway": {
+        "src": "/heroes/hero-diii-d-cutaway.webp",
+        "label": "Cutaway",
+        "caption": "Two of six drawn sectors opened. The plasma edge is that of shot 147131 from 2012, inside the wall of 2022.",
+        "fit": "whole"
+      },
+      "exploded": {
+        "src": "/heroes/diii-d-exploded.webp",
+        "label": "Exploded",
+        "caption": "Toroidal bundles, shaping coils, ohmic heating coil, vessel and beam boxes moved apart.",
+        "fit": "whole"
+      },
+      "detail": {
+        "src": "/heroes/diii-d-shape.webp",
+        "label": "Reversed D",
+        "caption": "Negative triangularity, shot 192185. Yellow coils carry current with the plasma current, blue coils against it. Beam boxes hidden.",
+        "fit": "whole"
+      }
+    },
+    "specs": [
+      [
+        "Major radius",
+        "1.67 m"
+      ],
+      [
+        "Field at 1.66 m",
+        "2.2 T"
+      ],
+      [
+        "Shaping coils",
+        "18, each with its own current"
+      ],
+      [
+        "Highest current by 1988",
+        "3.0 MA"
+      ]
+    ],
+    "links": []
+  },
+  "accent": "#35e04f",
+  "keyFigure": [
+    "18",
+    "separate shaping coils"
+  ],
+  "lawson": {
+    "t": 18.1,
+    "n": 3.7e+20,
+    "year": "1997",
+    "source": "arXiv:2505.03834"
+  },
+  "sources": {
+    "Major radius and highest current": "https://www.osti.gov/servlets/purl/5887070",
+    "Field and number of shaping coils": "https://digital.library.unt.edu/ark:/67531/metadc780861/m2/1/high_res_d/836904.pdf",
+    "Coil positions and shot 192185": "https://github.com/OpenFUSIONToolkit/OpenFUSIONToolkit/tree/main/src/examples/TokaMaker/DIIID",
+    "Shot 147131": "https://github.com/OpenFUSIONToolkit/OpenFUSIONToolkit/tree/main/src/examples/TokaMaker/AdvancedWorkflows/GPEC_Coupling",
+    "Triple product": "https://arxiv.org/abs/2505.03834"
+  },
+  "notes": {
+    "lawson": "Shot 87977, 1997: central ion temperature 18.1 keV, ion density 8.5e19 per cubic metre, confinement time 0.24 s, triple product 3.7e20 keV s per cubic metre (table I of the paper). It is much older than the April 2022 configuration drawn here. The paper marks its confinement time as following another definition.",
+    "field": "The value spherical follows the entries of the other tokamaks in the hub.",
+    "accent": "A proposal: vivid green, 11.9:1 on black. The nearest hub colour is 35 away in CIELAB (#a4d65e).",
+    "links": "code, href, url and repo are null because nothing has been published. The hub session sets the code, status and links.",
+    "images": "The files are in this folder. The /heroes/ paths assume they are copied to the hub's public/heroes."
+  }
+}

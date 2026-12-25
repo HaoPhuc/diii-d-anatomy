@@ -1,4 +1,4 @@
-// Transparent WebP renders for a hub: hero (cutaway) at 1800, 900 and 240 px, exploded and divertor sector at 1100 px.
+// Transparent WebP renders for a hub: hero (cutaway) at 1800, 900 and 240 px, exploded and reversed D at 1100 px.
 // Same approach as fusion-anatomy-hub/scripts/render-devices.mjs. The page is changed in memory only.
 // Usage: node hub/render.mjs   Needs Node 22, Chrome or Edge (CHROME=<path>), and Python with Pillow.
 import http from 'node:http';
@@ -36,7 +36,7 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${server.address().port}/index.html`;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'jet-prof-')), raw = fs.mkdtempSync(path.join(os.tmpdir(), 'jet-raw-'));
+const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'd3d-prof-')), raw = fs.mkdtempSync(path.join(os.tmpdir(), 'd3d-raw-'));
 const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--enable-gpu', '--ignore-gpu-blocklist', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : []), 'about:blank'], { stdio: 'ignore' });
 let ws;
 try {
@@ -76,12 +76,12 @@ try {
   };
   await shot('cutaway', `__app.setTheme('lab');__app.setMode('cut');__app.setPlasma(true);__app.homeView()`);
   await shot('exploded', `__app.setMode('explode');__app.setSpread(1.35);__app.homeView()`);
-  await shot('divertor', `__app.setMode('full');__app.openExample();__app.setGhost(false)`);
+  await shot('shape', `__app.applyLink('#theme=lab&cut=1&hide=nbi&shape=nt&coils=1');__app.setMode('cut');__app.homeView()`);
   execFileSync('python', ['-c', `
 import sys
 from PIL import Image
 raw, out = sys.argv[1:3]
-for name in ('cutaway', 'exploded', 'divertor'):
+for name in ('cutaway', 'exploded', 'shape'):
     im = Image.open(raw + '/' + name + '.png').convert('RGBA')
     w, h = im.size
     assert all(im.getpixel(p)[3] == 0 for p in ((0, 0), (w-1, 0), (0, h-1), (w-1, h-1))), name + ' background is not transparent'
@@ -91,11 +91,11 @@ for name in ('cutaway', 'exploded', 'divertor'):
     if name == 'cutaway':
         assert w >= 1800, 'cutaway is only %d px wide' % w
         for size, tail in ((1800, ''), (900, '-900'), (240, '-240')):
-            im.resize((size, round(h * size / w)), Image.LANCZOS).save(out + '/hero-jet-cutaway' + tail + '.webp', quality=86, method=6)
+            im.resize((size, round(h * size / w)), Image.LANCZOS).save(out + '/hero-diii-d-cutaway' + tail + '.webp', quality=86, method=6)
     else:
         k = 1040 / max(w, h); im = im.resize((round(w * k), round(h * k)), Image.LANCZOS)
         page = Image.new('RGBA', (1100, 1100), (0, 0, 0, 0)); page.paste(im, ((1100 - im.width) // 2, (1100 - im.height) // 2))
-        page.save(out + '/jet-' + name + '.webp', quality=90, method=6)
+        page.save(out + '/diii-d-' + name + '.webp', quality=90, method=6)
     print(name, 'source', w, 'x', h)
 `, raw, OUT], { stdio: 'inherit' });
 } finally {
