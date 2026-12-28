@@ -23,6 +23,8 @@ for(const [id,s] of Object.entries(D.shapes)){
 }
 ok(D.wall.every(within(D.vv.inner)),'the first wall lies inside the vessel');
 ok(Object.values(D.fcoils).flat().every(p=>!within(D.vv.outer)(p)),'every shaping coil lies outside the vessel');
+const cross=(p)=>{const s=(a,b,c)=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));return p.some((a,i)=>p.some((c,j)=>{if(j<=i+1||(i===0&&j===p.length-1))return false;const b=p[i+1],d=p[(j+1)%p.length];return s(a,b,c)*s(a,b,d)<0&&s(c,d,a)*s(c,d,b)<0}))};
+ok(Object.values(D.tf.outline).every(p=>!cross(p))&&!cross(D.tf.line)&&!cross(D.wall)&&!cross(D.vv.inner)&&!cross(D.vv.outer),'no drawn outline crosses itself');
 // Overview drawing and view controls.
 ok(document.querySelectorAll('#inspBody .winding .limb').length===24&&document.querySelectorAll('#inspBody .winding .bands path').length===36,'the overview drawing shows 24 bundles and 18 coils');
 ok(!A.state.cut&&document.querySelector('#shapeSwitch').hidden,'complete assembly on arrival');

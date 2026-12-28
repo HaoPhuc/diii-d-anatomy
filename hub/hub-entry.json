@@ -16,7 +16,7 @@
     "hero": "/heroes/hero-diii-d-cutaway.webp",
     "heroSmall": "/heroes/hero-diii-d-cutaway-900.webp",
     "heroThumb": "/heroes/hero-diii-d-cutaway-240.webp",
-    "heroAlt": "DIII-D cut open to show the pink plasma inside the vessel, small golden shaping coils around it, brown toroidal coils and blue neutral beam boxes",
+    "heroAlt": "DIII-D cut open to show the pink plasma inside the vessel, small golden shaping coils around it and brown D-shaped toroidal coils",
     "heroCaption": "DIII-D · Plasma-shaping tokamak",
     "status": "Local",
     "live": false,
@@ -44,18 +44,18 @@
     "description": "Anatomy of DIII-D, the tokamak of the DIII-D National Fusion Facility in San Diego, United States, as it stood in April 2022. Open the cutaway, turn the D-shaped plasma around and see which way the current runs in each of the 18 shaping coils. Ports, supports, launchers and beam boxes are schematic. Reference only.",
     "repo": null,
     "thumb": "/heroes/hero-diii-d-cutaway-900.webp",
-    "thumbLabel": "DIII-D cut open to show the pink plasma inside the vessel, small golden shaping coils around it, brown toroidal coils and blue neutral beam boxes",
+    "thumbLabel": "DIII-D cut open to show the pink plasma inside the vessel, small golden shaping coils around it and brown D-shaped toroidal coils",
     "views": {
       "cutaway": {
         "src": "/heroes/hero-diii-d-cutaway.webp",
         "label": "Cutaway",
-        "caption": "Two of six drawn sectors opened. The plasma edge is that of shot 147131 from 2012, inside the wall of 2022.",
+        "caption": "Two of six drawn sectors opened. The plasma edge is that of shot 147131 from 2012, inside the wall of 2022. Beam boxes hidden.",
         "fit": "whole"
       },
       "exploded": {
         "src": "/heroes/diii-d-exploded.webp",
         "label": "Exploded",
-        "caption": "Toroidal bundles, shaping coils, ohmic heating coil, vessel and beam boxes moved apart.",
+        "caption": "Toroidal bundles, shaping coils, ohmic heating coil, vessel and supports moved apart. Beam boxes hidden.",
         "fit": "whole"
       },
       "detail": {

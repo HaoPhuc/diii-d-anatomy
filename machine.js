@@ -308,7 +308,7 @@
       const bore=smooth(T.bore,60,false),rim=smooth(T.rim,60,false);
       const at=(line,test)=>line.filter(test);
       // Joint planes read off the S3 figure: inner leg to top piece, top piece to outer leg.
-      const outUp=[...at(rim,([r,z])=>z>0).reverse(),...T.steps.slice().reverse(),[194,183],...at(bore,([r,z])=>r>196&&z>0).sort((a,b)=>b[1]-a[1])];
+      const outUp=[...at(rim,([r,z])=>z>0),...T.steps.slice().reverse(),[194,183],...at(bore,([r,z])=>r>196&&z>0).sort((a,b)=>b[1]-a[1])];
       const outer=[...outUp,...flip(outUp).reverse()].filter((p,i,l)=>{const q=l[(i+l.length-1)%l.length];return Math.hypot(p[0]-q[0],p[1]-q[1])>.05});
       const top=[[56.6,232.6],[72,243],[140.4,243],[193.4,183.6],...at(bore,([r,z])=>r>79.6&&r<192.8&&z>0).sort((a,b)=>b[0]-a[0]),[79,193.2]];
       const inner=[...T.inner,[56,232.2],[78.4,192.8],...T.innerBore];
@@ -321,7 +321,8 @@
         add(pc,solid.inner,'wrap','Inner leg');add(pc,solid.top,'wrap','Top and bottom pieces');
         add(pc,solid.outer,'wrap','Outer leg');add(pc,skin,'graphite','Turn insulation');
       }
-      D.tf.line=[...T.rim.filter(([r,z])=>z>=0).reverse().map(([r,z])=>[r,z]),[140,243],[72,243],[43.5,220],[26,155],[26,-155],[43.5,-220],[72,-243],[140,-243],...T.rim.filter(([r,z])=>z>0).map(([r,z])=>[r,-z])];
+      D.tf.outline={outer,top,leg};
+      D.tf.line=[...T.rim,[140,243],[72,243],[43.5,220],[26,155],[26,-155],[43.5,-220],[72,-243],[140,-243],...T.rim.filter(([r,z])=>z>0).map(([r,z])=>[r,-z]).reverse()];
     }
 
     // ---------- Vacuum vessel: one continuous Inconel shell, drawn in six sectors ----------
@@ -462,7 +463,7 @@
       partedAt(pc,merge([web(1),web(-1)]),'steel2',seq(12,k=>30*k+7),'Case struts');
       partedAt(pc,merge([drum(6,16,24).rotateZ(Math.PI/2).translate(252,0,0)]),'steel',[15,105,195,285],'Vessel trunnions');
       for(const s of [1,-1]){
-        const pc=piece('structure',s>0?'Above the machine':'Below the machine',0,{dz:s*620,lift:s*50}),z=(a,b)=>[Math.min(s*a,s*b),Math.max(s*a,s*b)];
+        const pc=piece('structure',s>0?'Above the machine':'Below the machine',0,{dz:s*400,lift:s*50}),z=(a,b)=>[Math.min(s*a,s*b),Math.max(s*a,s*b)];
         parted(pc,rect(74,120,...z(244,258),1.5),'steel','Prestress ring');
         if(s<0){partedAt(pc,box(96,240,-7,7,-272,-258.2),'steel2',seq(12,k=>30*k+15),'Base beams');partedAt(pc,box(222,240,-9,9,-330,-272),'steel2',seq(12,k=>30*k+15),'Base columns')}
       }

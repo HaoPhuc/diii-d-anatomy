@@ -275,7 +275,7 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 .shape-figure{margin:10px 0 16px;--pull:#e9cf4f;--push:#3f86dc;--idle:#7d8794;--plasma:#f6509e}
 .greyscale .shape-figure{--pull:#f4f4f2;--push:#6c6c68;--idle:#9b9b97}
 .blueprint .shape-figure{--pull:#eef4ff;--push:#0d2f55;--idle:#7fa3cf;--plasma:#eef4ff}
-.holo .shape-figure{--pull:#e4ecff;--push:#2b6fd0;--idle:#6f8296}
+.holo .shape-figure{--pull:#ffc21f;--push:#2a62ff;--idle:#6f8296}
 .shape-figure .shape-pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #inspBody .shape-figure .shape-pick button{min-height:36px;padding:6px 8px}
 @media(pointer:coarse){#inspBody .shape-figure .shape-pick button{min-height:44px}}

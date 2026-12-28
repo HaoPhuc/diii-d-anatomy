@@ -417,8 +417,8 @@ function toneColorFor(tone, theme) {
   if (theme === 'dark') {
     if (tone === 'plasma') return c;
     const l = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b, h = HOLO_COLOR.clone().multiplyScalar(0.55 + 0.45 * l);
-    if (tone === 'pull') return new THREE.Color('#e4ecff');
-    if (tone === 'push') return new THREE.Color('#0d4fb0');
+    if (tone === 'pull') return new THREE.Color('#ffc21f');
+    if (tone === 'push') return new THREE.Color('#2a62ff');
     return SILVER_TONES.has(tone) ? h.lerp(HOLO_SILVER, 0.45) : h;
   }
   return c;
@@ -565,6 +565,9 @@ const FRAG_HOLO = /* glsl */`
     vec3 c = uColor * (0.024 + 0.014 * w + 0.10 * rim) * (0.84 + 0.16 * scan);
     float kept = step(0.4, uLit);
     if (uLit > 0.2) c = c * mix(1.0, 1.15, kept) * mix(vec3(1.0), uLitC, mix(0.42, 0.58, kept)) + uLitC * (0.03 + 0.08 * rim);
+    #ifdef COIL
+      c = uColor * (0.3 + 0.35 * w); // current colours are solid, or the glow of the other parts would hide them
+    #endif
     gl_FragColor = vec4(c, 1.0);
   }`;
 const FRAG_GLASS = /* glsl */`
@@ -673,16 +676,17 @@ function plasmaMaterial(shape) {
   });
 }
 
+const COIL_TONES = new Set(['pull','push']);
 const colorMats = new Map(), MATTE = new Set(['wrap','blue','graphite','gold','pull','push','idle']);
 function colorMat(tone) {
   if (colorMats.has(tone)) return colorMats.get(tone);
   const glass = tone === 'glass';
   const m = new THREE.ShaderMaterial({
-    defines:tone==='arrayTile'?{ARMOUR:1}:MATTE.has(tone)?{MATTE:1}:{},
+    defines:tone==='arrayTile'?{ARMOUR:1}:tone==='pull'||tone==='push'?{MATTE:1,COIL:1}:MATTE.has(tone)?{MATTE:1}:{},
     uniforms: { ...U, uColor: { value: toneColorFor(tone, activeTheme) }, uLit: { value: 0 } },
     vertexShader: VERT, fragmentShader: glass ? FRAG_GLASS : holo ? FRAG_HOLO : greyscale ? FRAG_GREY : FRAG_COLOR,
-    side: glass ? THREE.FrontSide : THREE.DoubleSide, transparent: glass || holo, depthWrite: !glass && !holo,
-    blending: holo && !glass ? THREE.AdditiveBlending : THREE.NormalBlending,
+    side: glass ? THREE.FrontSide : THREE.DoubleSide, transparent: glass || holo, depthWrite: !glass && (!holo || COIL_TONES.has(tone)),
+    blending: holo && !glass && !COIL_TONES.has(tone) ? THREE.AdditiveBlending : THREE.NormalBlending,
   });
   m.userData.tone = tone;
   colorMats.set(tone, m);
@@ -704,7 +708,7 @@ function register(mesh, tone, o) {
   // Alpha holds the low byte, blue holds the high bits and highlight level.
   Object.assign(mesh.userData, { part: o.part, shape: o.shape, coil: o.coil, tone, lit: 0, colorMat: mesh.material, inkId: solids.length+1 });
   mesh.onBeforeRender = perMesh;
-  if (tone === 'glass') mesh.renderOrder = 10;
+  if (tone === 'glass') mesh.renderOrder = 10; else if (tone === 'plasma') mesh.renderOrder = 6;
   solids.push(mesh);
 }
 function paint(geometry, tone, o) { const m = new THREE.Mesh(geometry, tone === 'plasma' ? plasmaMaterial(o.shape) : colorMat(tone)); register(m, tone, o); return m; }
@@ -1251,7 +1255,7 @@ const coilSide=(name,shape=state.shape)=>{const i=SHAPES[shape].coils[name];retu
 function syncShape(){
  for(const b of document.querySelectorAll('[data-shape]'))b.setAttribute('aria-pressed',String(b.dataset.shape===state.shape));
  for(const b of document.querySelectorAll('.coil-switch'))b.setAttribute('aria-checked',String(state.currents));
- for(const m of solids)if(m.userData.coil)m.userData.colorMat=colorMat(state.currents?coilSide(m.userData.coil):m.userData.tone);
+ for(const m of solids)if(m.userData.coil){m.userData.colorMat=colorMat(state.currents?coilSide(m.userData.coil):m.userData.tone);m.renderOrder=state.currents?5:0}
  post.uniforms.uPlasmaId.value=plasmaMeshes.find(m=>m.userData.shape===state.shape)?.userData.inkId??-1;
  for(const f of document.querySelectorAll('.shape-figure'))drawShape(f);
  dirty=true;ov.dirty=true;
@@ -1429,9 +1433,9 @@ function setTheme(name, o = {}) {
     const tone = m.userData.tone, glass = tone === 'glass';
     m.uniforms.uColor.value.copy(toneColorFor(tone, name));
     m.fragmentShader = glass ? FRAG_GLASS : holo ? FRAG_HOLO : greyscale ? FRAG_GREY : FRAG_COLOR;
-    m.blending = holo && !glass ? THREE.AdditiveBlending : THREE.NormalBlending;
+    m.blending = holo && !glass && !COIL_TONES.has(tone) ? THREE.AdditiveBlending : THREE.NormalBlending;
     m.transparent = glass || holo;
-    m.depthWrite = !glass && !holo;
+    m.depthWrite = !glass && (!holo || COIL_TONES.has(tone));
     m.needsUpdate = true;
   }
   $('theme').value = name;

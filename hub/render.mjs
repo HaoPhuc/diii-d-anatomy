@@ -1,4 +1,4 @@
-// Transparent WebP renders for a hub: hero (cutaway) at 1800, 900 and 240 px, exploded and reversed D at 1100 px.
+// Transparent WebP renders for a hub: hero (cutaway) at 1800, 900 and 240 px, exploded and reversed D at 1100 px. All three leave out the beam boxes.
 // Same approach as fusion-anatomy-hub/scripts/render-devices.mjs. The page is changed in memory only.
 // Usage: node hub/render.mjs   Needs Node 22, Chrome or Edge (CHROME=<path>), and Python with Pillow.
 import http from 'node:http';
@@ -74,7 +74,7 @@ try {
     if (!r.result?.data) throw new Error(`No capture for ${name}`);
     fs.writeFileSync(path.join(raw, `${name}.png`), Buffer.from(r.result.data, 'base64'));
   };
-  await shot('cutaway', `__app.setTheme('lab');__app.setMode('cut');__app.setPlasma(true);__app.homeView()`);
+  await shot('cutaway', `__app.applyLink('#theme=lab&cut=1&hide=nbi');__app.homeView()`);
   await shot('exploded', `__app.setMode('explode');__app.setSpread(1.35);__app.homeView()`);
   await shot('shape', `__app.applyLink('#theme=lab&cut=1&hide=nbi&shape=nt&coils=1');__app.setMode('cut');__app.homeView()`);
   execFileSync('python', ['-c', `
