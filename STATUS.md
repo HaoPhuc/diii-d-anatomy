@@ -10,7 +10,7 @@ Updated 2026-12-28.
 - Screenshots looked at in four themes at 1440x900 and 390x844. That showed the toroidal coils drawn as solid plates. Fixed, and guarded by a check.
 - Hub renders and `hub/hub-entry.json`.
 - Independent review done. Its findings are worked in.
-- Last runs, 2026-12-28, all without failures: data check in release mode, smoke, parity 68 of 68, layout gate in four themes, offline copy.
+- Last runs, 2026-12-28, all without failures: data check in release mode, smoke, parity 76 of 76, layout gate in four themes, offline copy.
 
 ## Next
 - Publishing and the hub entry are for the owner to decide.
