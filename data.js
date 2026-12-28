@@ -16,7 +16,7 @@
     ['Divertor Thomson scattering','Thomson scattering measurements on DIII-D using in-vessel laser mirrors and lenses to diagnose a new divertor location','T. N. Carlstrom and others, Rev. Sci. Instrum. 89 10C111','https://www.osti.gov/pages/servlets/purl/1545486','2018','Radius of the two laser positions, the ceiling hole and the divertor shelf of 2006.'],
     ['Slot divertor','Design and physics basis for the upcoming DIII-D SAS-VW campaign to quantify tungsten leakage and transport in a new slot divertor geometry','T. Abrams and others, Phys. Scr.','https://www.osti.gov/pages/servlets/purl/1890286','2021','Tiles and materials of the upper slot, and the planned change to a V shape.'],
     ['Negative triangularity','Characterization of the ELM-free negative triangularity edge on DIII-D','A. O. Nelson and others, arXiv:2405.11082','https://arxiv.org/abs/2405.11082','2024','The 2023 campaign, its armour tiles and its plasma shape.'],
-    ['Triple products','Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria','S. E. Wurzel and S. C. Hsu, arXiv:2505.03834','https://arxiv.org/abs/2505.03834','2025','Table I gives temperature, density, confinement time and triple product by shot.'],
+    ['Triple products','Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria','S. E. Wurzel and S. C. Hsu, arXiv:2505.03834','https://arxiv.org/abs/2505.03834','2025','Tables I and II give temperature, density, confinement time and triple product by shot.'],
     ['Triple products, first edition','Progress toward fusion energy breakeven and gain as measured against the Lawson criterion','S. E. Wurzel and S. C. Hsu, arXiv:2105.10954','https://arxiv.org/abs/2105.10954','2022','The first edition of the same table, used as a cross-check.']
   ];
   const SOURCES=sources.map(([short,title,who,url,date,gives],i)=>({id:'S'+(i+1),short,title,who,url,date,gives,accessed:'2026-12-25'}));
@@ -29,13 +29,13 @@
 
   // ---------- Plasma and wall ----------
   part('plasma','Plasma','inside',1,'#f6509e','A ring of hot, electrically charged gas held by magnetic fields. DIII-D is known for how many shapes it can give this ring.',[
-    ['Major radius','1.67 m','S4'],['Major radius, other source','1.66 m','S3'],['Minor radius','0.67 m','S4'],['Highest current by 1988','3.0 MA','S4'],
+    ['Major radius','1.67 m','S4'],['Major radius, other source','1.66 m','S3'],['Minor radius','0.67 m','S4'],['Minor radius, other source','0.66 m','S3'],['Highest current by 1988','3.0 MA','S4'],
     ['Triangularity, shot 147131','Upper +0.26, lower +0.69',d],['Triangularity, shot 192185','Upper −0.25, lower −0.37',d],
     ['Elongation, shot 147131','1.78',d],['Elongation, shot 192185','1.61',d],
     ['Plasma current, shot 147131','1.19 MA','S2'],['Plasma current, shot 192185','0.49 MA','S1'],
     ['Field at 1.6955 m, shot 147131','1.72 T','S2'],['Field at 1.6955 m, shot 192185','1.91 T','S1']
   ],'Both edges are reconstructions from magnetic measurements, not drawings. Triangularity is worked out from the edge points: middle radius minus the radius of the highest or lowest point, divided by the half width. Shot 147131 is from 2012 and is shown inside the wall of 2022.','spec');
-  sheet('plasma','Positive triangularity',[['Shot','147131, 13 March 2012, at 2.3 s','S2'],['Middle radius and half width','1.689 m and 0.603 m',d],['X-point','R 1.273 m, Z −1.181 m',d],['Safety factor at 95% flux','About 4.3','S2'],['Glow and colour','Illustrative',a]],'The usual D shape. The points of the D lean towards the centre post.');
+  sheet('plasma','Positive triangularity',[['Shot','147131, 13 March 2012, at 2.3 s','S2'],['Middle radius and half width','1.689 m and 0.603 m',d],['X-point','R 1.273 m, Z −1.181 m',d],['Safety factor at 95% flux','About 4.2','S2'],['Glow and colour','Illustrative',a]],'The usual D shape. The points of the D lean towards the centre post.');
   sheet('plasma','Negative triangularity',[['Shot','192185, 21 April 2022, at 2.44 s','S1'],['Middle radius and half width','1.711 m and 0.557 m',d],['X-point','R 1.916 m, Z −1.032 m',d],['Safety factor at 95% flux','About 5.5','S1'],['Shape of the 2023 campaign','About −0.5, not drawn','S14'],['Glow and colour','Illustrative',a]],'The reversed D. Such plasmas can keep their heat well without the edge bursts called ELMs.');
 
   const G='#66707c';
@@ -56,7 +56,7 @@
 
   part('lowerDivertor','Lower divertor','inside',6,G,'The usual landing place for the exhaust. A raised shelf hides a cold pump that removes gas.',[
     ['Shelf height','Z −1.245 m','S1'],['Floor height','Z −1.359 m','S1'],['Pumped shelf added','2006','S12'],['Tile joints and thickness drawn','Illustrative',a],['Pump size and place',null,u]
-  ],'In 2023 the outer part got temporary armour tiles for the negative triangularity campaign. They are not drawn.','spec');
+  ],'In 2023 the outer part got new armour tiles for the negative triangularity campaign. They are not drawn.','spec');
   sheet('lowerDivertor','Corner tiles',[['Outline','R 1.02 to 1.17 m, sloped','S1'],['Thickness drawn','26 mm',a]],'The inner leg of the D shape lands here.');
   sheet('lowerDivertor','Floor tiles',[['Outline','R 1.17 to 1.43 m','S1'],['Thickness drawn','26 mm',a]],'The outer leg of the D shape lands here. The gap at the outer end leads to the pump.');
   sheet('lowerDivertor','Shelf tiles',[['Outline','R 1.37 to 1.78 m','S1'],['Thickness drawn','About 27 mm',a]],'The rounded nose shields the pump opening.');
@@ -74,16 +74,16 @@
     ['Coils','18','S3'],['Arrangement','F1A to F9A above, F1B to F9B below','S3'],['Turns, F1 to F5 and F8','58','S1'],['Turns, F6, F7 and F9','55','S1'],['Positions','Corner points from a file','S1'],
     ['Smallest gap to the vessel','F1 to F4: 0.927 − 0.888 = 0.039 m',d],['Largest current here','F7B, −285 kA-turns in shot 147131','S2'],['Centring on the toroidal coil','Within 1 cm','S3'],
     ['Slant of F7, this file','R 2.31 to 2.50 m at the lower edge, 2.25 to 2.44 m at the upper edge','S1']
-  ],'They sit inside the toroidal coil. That keeps them near the plasma, where a modest current has a strong effect. Currents in the same direction as the plasma current attract the plasma, opposite currents repel it (Ampère). We checked the listed currents: together with the plasma they give the published edge to within 0.1% of the flux.','spec');
+  ],'They sit inside the toroidal coil. That keeps them near the plasma, where a modest current has a strong effect. Currents in the same direction as the plasma current attract the plasma, opposite currents repel it (Ampère). We checked the listed currents: with the plasma and one ohmic heating current fitted by us, they give the published edge to within 0.2% of the flux between centre and edge.','spec');
   sheet('fcoils','Winding',[['Section','Corner points from a file','S1'],['Number of turns','58 or 55','S1'],['Inner stack','Epoxy bonded, preloaded to 500,000 lb','S4'],['Conductor size',null,u]],'The model draws each winding as one solid block.');
   sheet('fcoils','Coil case',[['Coils with a case','F6 and F7','S4'],['Material','Stainless steel','S4'],['Extra turn','One ohmic heating turn in each case','S4'],['Plate drawn','13 mm',a]],'These cases also form the load path from top to bottom around the vessel.');
   sheet('fcoils','Coil clamps',[['Shape and number drawn','Illustrative',a]],'Drawn so that the blocks have a fixing.');
 
   part('ecoil','Ohmic heating coil (E-coil)','field',3,'#cc6637','A long coil around the centre of the machine. A changing current in it drives the plasma current.',[
-    ['Turns','122',['S3','S1']],['Full current','137 kA','S3'],['Cooling','Water','S3'],['Solenoid radius','0.658 to 0.787 m, two layers','S1'],['Solenoid height','2 × 1.58 m = 3.16 m or more',d],['Flux swing, design','12 V·s','S4']
+    ['Turns','122',['S3','S1']],['Full current','137 kA','S3'],['Cooling','Water','S5'],['Solenoid radius','0.658 to 0.787 m, two layers','S1'],['Solenoid height','2 × 1.58 m = 3.16 m or more',d],['Flux swing, design','12 V·s','S4']
   ],'The outer turns cancel its stray field inside the vessel. The table with the flux swing is hard to read in the scan.','spec');
   sheet('ecoil','Solenoid turns',[['Position','Corner points from a file','S1'],['Construction','Bonded in one block with the inner legs of the toroidal coil','S4']],'Every turn is drawn as a ring.');
-  sheet('ecoil','Outer turns',[['Position','Corner points from a file','S1'],['Turns inside F6 and F7 cases','4','S5']],'They are in series with the solenoid in the file.');
+  sheet('ecoil','Outer turns',[['Position','Corner points from a file','S1'],['Turns inside F6 and F7 cases','4',['S4','S5']]],'They are in series with the solenoid in the file.');
 
   part('tf','Toroidal field coil (B-coil)','field',24,'#b9744a','Copper turns that link the vessel like rings on a bracelet. They make the strong field around the ring.',[
     ['Bundles','24','S3'],['Turns','144','S3'],['Turns per bundle','144 ÷ 24 = 6',d],['Field at 1.66 m','2.2 T','S3'],['Highest current','126 kA','S3'],
@@ -95,21 +95,21 @@
   sheet('tf','Turn insulation',[['Thickness drawn','4 mm',a]],'The dark lines separate the six turns.');
 
   part('ccoil','External control coils (C-coil)','field',6,'#34818e','Six frames outside the toroidal coil. They correct small errors in the magnetic field.',[
-    ['Sections','6, about 60° each','S3'],['Radius','3.2 m','S3'],['Height','1.6 m','S3'],['Turns, design','4','S7'],['Field at the plasma','Up to 15 G','S3'],['Places around the ring drawn','Centres at 45° + 60° steps',a],['Places around the ring',null,u]
+    ['Sections','6, about 60° each','S3'],['Radius','3.2 m','S3'],['Height','1.6 m','S3'],['Turns, design','4','S7'],['Field at the plasma','Up to 15 G','S3'],['Centres of three sections, design','79°, 139° and 199°','S7'],['Centres of the other three','79° + 180° = 259°, 139° + 180° = 319°, 199° + 180° − 360° = 19°',d]
   ],'Two sources describe the wiring differently: “anti series” and “series”.','spec');
   sheet('ccoil','Coil frame',[['Cable, design','250 MCM','S7'],['Section drawn','5 × 5 cm',a]],'One solid bar stands for the four turns.');
   sheet('ccoil','Support arms',[['Spacing, design','Every 15°','S7'],['Fixed to, design','The F7 coil cases','S7'],['Shape drawn','Simplified',a]],'They pass between the toroidal coil bundles.');
 
   part('icoil','In-vessel control coils (I-coil)','field',12,'#34818e','Twelve single-turn loops behind the outer tiles. They act fast because no vessel wall stands in the way.',[
     ['Loops','12, two rows of six','S6'],['Conductor length','5 m','S6'],['Area','1 m²','S6'],['Loop size drawn','2.0 × 0.5 m: 2 × (2.0 + 0.5) = 5 m, 2.0 × 0.5 = 1 m²',d],
-    ['Current','7 kA steady','S6'],['Supply','5 kA, up to 1,000 Hz','S6'],['Height on the wall and angles drawn','Fitted behind the tiles',a],['Exact position',null,u]
+    ['Current','7 kA steady','S6'],['Supply','5 kA','S6'],['Tested','4.5 kA up to 300 Hz, 1.5 kA at 1,000 Hz','S6'],['Height on the wall and angles drawn','Fitted behind the tiles',a],['Exact position',null,u]
   ],'The rows lie on the slanted parts of the wall above and below the midplane.','spec');
   sheet('icoil','Single-turn loop',[['Conductor','Hollow copper, 14.4 mm, water-cooled','S6'],['Outer tube','Stainless steel 304, 19 mm','S6'],['Feeds','Coaxial, through the wall, not drawn','S6']],'Insulation between the two is Kapton and Vespel.');
   sheet('icoil','Wall clamps',[['Spacing','Under 180 mm','S6'],['Shape drawn','Simplified',a]],'Close clamps hold the loop against magnetic forces.');
 
   // ---------- Vessel and structure ----------
   part('vessel','Vacuum vessel','boundary',6,'#9babbc','A closed metal ring that holds the vacuum. It has no electrical break around the ring.',[
-    ['Material','Inconel 625',['S4','S5']],['Wall, most of the vessel','Double, 1.5 in (38 mm) in total','S4'],['Wall, outer midplane band','Solid, 1 in (25.4 mm)','S4'],['Cooling channels','120, in 60 circuits','S4'],
+    ['Material','Inconel 625',['S4','S6']],['Wall, most of the vessel','Double, 1.5 in (38 mm) in total','S4'],['Wall, outer midplane band','Solid, 1 in (25.4 mm)','S4'],['Cooling channels','120, in 60 circuits','S4'],
     ['Bake temperature','350 °C','S5'],['Wall temperature, design','400 °C','S4'],['Outline','Corner points from a file','S1'],['Volume and weight',null,u],['Sectors drawn','6, for viewing only',a]
   ],'The outline is the one-piece wall used for magnetic calculations. The real vessel is one continuous ring. The coils also heat it: 21 Hz current in the ohmic heating coil warms the wall for baking.','spec');
   sheet('vessel','Vessel wall',[['Skins','0.125 in (3.2 mm)','S4'],['Corrugation between the skins','0.090 in (2.3 mm)','S4'],['Presentation','Filled solid at the cut',a]],'Water or hot air flows through the corrugation.');
@@ -138,15 +138,15 @@
   // ---------- Heating and measurement ----------
   part('nbi','Neutral beam boxes','heating',4,'#637b96','Fast atoms cross the magnetic field and heat the plasma. They also push it around the ring.',[
     ['Beamlines','4, at 30°, 150°, 210° and 330°','S3'],['Ion sources','2 per beamline','S4'],['Energy, 1988','80 keV','S4'],['Delivered power per source, 1988','About 2 MW with deuterium','S4'],
-    ['Energy range, 2021','60 to 81 keV','S11'],['Box size and aim drawn','Illustrative',a],['Tangency radius',null,u]
-  ],'The angles run clockwise from above in the model. That direction is a drawing convention here. The 150° box can tilt its beams down by up to 16.4° since 2011. The 210° box was turned around in 2006 and can be steered since 2019. It is drawn facing the other way.');
+    ['Calibrated energy range, 2021','60 to 81 keV','S11'],['Box size and aim drawn','Illustrative',a],['Tangency radius',null,u]
+  ],'Machine angles run clockwise from above (S3). Where 0° points in the drawing is our choice. The 150° box can tilt its beams down by up to 16.4° since 2011. The 210° box was turned around in 2006 and can be steered since 2019. It is drawn facing the other way.');
   sheet('nbi','Beam box',[['Size drawn','2.1 m across, 3.1 m high',a],['Inside','Not drawn',a]],'Ions that stay charged are removed here. Only neutral atoms reach the torus.');
   sheet('nbi','Beam duct',[['Path drawn','Port, valve gap, box',a]],'Also called the drift duct.');
   sheet('nbi','Ion sources',[['Number','2 per box','S4'],['Shape drawn','Simplified',a]],'Each source makes ions and accelerates them.');
   sheet('nbi','Beam box stand',[['Shape drawn','Four legs and a ring',a]],'The real stand is not in the sources opened here.');
 
   part('ec','Electron cyclotron launchers','heating',6,'#aa8045','Microwaves heat the electrons at a chosen spot. Moving mirrors aim them.',[
-    ['Outside launchers','4 dual units, eight beams','S8'],['Top launchers','2','S8'],['Frequency','110 or 117.5 GHz','S8'],['Gyrotrons installed, 2022','4, 3 MW in total','S8'],['Outside steering','±20° around the ring, 40° up and down','S8'],
+    ['Outside launchers','4 dual units, eight beams','S8'],['Top launchers','2','S8'],['Frequency','110 or 117.5 GHz','S8'],['Gyrotrons installed, 2022','4, 3 MW in total','S8'],['Outside steering','±20° around the ring, over 40° up and down','S8'],
     ['Port level drawn','Above the midplane',a],['Places around the ring',null,u]
   ],'Two launchers share one port. The mirrors can move during a pulse.');
   sheet('ec','Steering mirrors',[['Per outside launcher','One fixed, one movable','S8'],['Drawn','One flat mirror each',a]],'The top launchers use a curved mirror inside the vessel, not drawn.');
@@ -155,18 +155,18 @@
 
   part('helicon','Helicon antenna','heating',1,'#aa8045','A long comb of 30 small radio antennas on the outer wall. Its waves drive current in the plasma.',[
     ['Modules','30','S9'],['Length and height','1.5 m along the ring, 0.2 m high',['S9','S10']],['Frequency','476 MHz','S9'],['Installed','Early 2020','S9'],['Position','About 35° above the midplane, seen in cross-section','S10'],
-    ['Height drawn','0.55 × tan 35° = 0.39 m',d],['Power coupled so far','Up to 0.7 MW','S10'],['Place around the ring',null,u]
+    ['Height drawn','(2.25 − 1.70) m × tan 35° = 0.39 m',d],['Power coupled so far','Up to 0.7 MW','S10'],['Place around the ring',null,u]
   ],'Power travels from module to module along the comb. This was the first test of such waves at high power in DIII-D.','spec');
   sheet('helicon','Antenna modules',[['Size','21 × 8 × 5 cm','S9'],['Tilt','About 14°','S10'],['Stagger between modules','Not drawn',a]],'They are tilted to line up with the magnetic field.');
   sheet('helicon','Faraday screen',[['Bars drawn','9 per module',a]],'The bars let the wave through and shield the module.');
   sheet('helicon','Backplates',[['Number','6, with five modules each','S9'],['Material','Inconel, water-cooled','S9']],'They carry the modules on the vessel wall.');
 
   part('thomson','Divertor Thomson scattering','heating',1,'#5fae7c','A laser beam crosses the divertor. The light it scatters gives the temperature and density of the electrons.',[
-    ['Laser radius, shelf','1.485 m','S12'],['Laser radius, floor','1.335 m, not drawn','S12'],['Ceiling hole','2 cm','S12'],['Place around the ring',null,u]
+    ['Laser radius, shelf','1.485 m','S12'],['Laser radius, floor','1.335 m, not drawn','S12'],['Place around the ring',null,u]
   ],'Mirrors under the floor tiles can move the beam inwards for plasmas with high triangularity. The path crosses the shelf tiles through a small hole that is not drawn.');
   sheet('thomson','Laser path',[['Radius','1.485 m','S12'],['Width drawn','16 mm',a]],'The laser enters through a port in the floor.');
-  sheet('thomson','Entry tube',[['Shape drawn','Illustrative',a]],'It stands for the window and optics below the vessel.');
-  sheet('thomson','Beam dump',[['Type','Absorbing glass behind a ceiling tile','S12'],['Shape drawn','Illustrative',a]],'It swallows the rest of the laser light.');
+  sheet('thomson','Entry tube',[['Shape drawn','Illustrative',a]],'It stands for the windows and optics below the vessel, and for the exit through the top port.');
+  sheet('thomson','Beam dump',[['Place','Outside the vessel, above a top port','S12'],['Shape drawn','Illustrative',a]],'It swallows the rest of the laser light. The floor path, which is not drawn, ends in a glass dump behind a ceiling tile instead.');
 
   // Current per coil, kA-turns, positive along the plasma current. The same numbers as D.shapes in machine.js.
   {const p=PARTS.find(p=>p.id==='fcoils');p.piecesHead='Current per coil, kA-turns';
@@ -178,7 +178,7 @@
     ['plasma','tf','The main field holds the charged particles around the ring.','S3'],
     ['plasma','lowerDivertor','Both drawn plasmas send their exhaust down to these tiles.',['S1','S2']],
     ['plasma','upperDivertor','Plasmas that point upwards use this slot.','S13'],
-    ['plasma','post','The plasma edge passes a few centimetres from the centre post.',['S1','S2']],
+    ['plasma','post','The plasma edge passes 108.6 − 100.2 = 8.4 cm (shot 147131) or 115.4 − 100.2 = 15.2 cm (shot 192185) from the centre post.',d],
     ['plasma','outerWall','The outer tiles face the plasma edge.','S1'],
     ['plasma','ccoil','The frames correct small field errors at the plasma.','S3'],
     ['plasma','icoil','The loops add small, fast field changes at the plasma edge.','S6'],
@@ -236,13 +236,14 @@
   ].map(([term,def,match])=>({id:term.toLowerCase().replace(/ /g,'-'),term,def,match:match||new RegExp('\\b'+term+'s?\\b','i')}));
 
   const NOT_DRAWN=[
-    ['Negative triangularity armour','Temporary tiles on the lower outer wall for the 2023 campaign. The model shows April 2022.','S14'],
+    ['Negative triangularity armour','New tiles on the lower outer wall for the 2023 campaign. The model shows April 2022.','S14'],
     ['Ion cyclotron antenna','A four-strap antenna is mentioned. No position or outline was found.','S9'],
     ['Upper cryopumps','No size or position was found in the sources opened here.',a],
     ['Other diagnostics','Core and tangential Thomson scattering, helium beam, cameras and more. Their places were not found in enough detail.',['S12']],
     ['Toroidal coil bus','Leaves the coil near the outer midplane.','S3'],
     ['Anti-twist structure and space frame','Named in the build report, without an outline.','S4'],
     ['I-coil feeds','Coaxial leads through the vessel wall.','S6'],
+    ['Conductor plates near the divertors','The geometry file lists four small plates inside the vessel, without a name.','S1'],
     ['Building, shielding, cooling and power supplies','Outside this model.',a]
   ];
 
@@ -254,12 +255,12 @@
     points:[
       {name:'DIII-D 1997',what:'Shot 87977, 1997, before the wall and divertors drawn here',t:18.1,n:3.7e20,tag:['S15','S16'],kind:'own',at:[10,14,'start']},
       {name:'JET',what:'2021, shot 99972, tokamak',t:11,n:2.2e20,tag:'S15',kind:'ref',at:[-8,-4,'end']},
-      {name:'EAST',what:'2015, shot 56933, tokamak',t:2.1,n:9.6e18,tag:'S15',kind:'ref'},
+      {name:'EAST',what:'2015 in this paper, 2017 in its first edition, shot 56933, tokamak',t:2.1,n:9.6e18,tag:['S15','S16'],kind:'ref'},
       {name:'W7-X',what:'2017, stellarator',t:3.5,n:6.2e19,tag:'S15',kind:'ref',at:[0,17,'middle']},
       {name:'TFTR',what:'1995, shot 83546, tokamak',t:43,n:7.9e20,tag:'S15',kind:'ref',at:[0,16,'middle']}],
     notes:[
-      ['All values use the central ion temperature and density from table I of the paper. For shot 87977: 8.5 × 10¹⁹ × 18.1 × 0.24 = 3.7 × 10²⁰.',['S15']],
-      ['The paper marks this shot: its confinement time follows another definition than most rows.',['S15']],
+      ['All values use the central ion temperature and density from tables I and II of the paper. For shot 87977: 8.5 × 10¹⁹ × 18.1 × 0.24 = 3.7 × 10²⁰.',['S15']],
+      ['The paper marks this shot: its confinement time was converted from another definition, so that it can be compared with the other rows.',['S15']],
       ['No triple product was found for the two plasmas drawn here, or for the 2022 wall.',a]
     ]
   };
@@ -286,15 +287,15 @@
     ['2019','The 210° beamline becomes steerable and off-axis.',['S11']],
     ['Early 2020','The helicon antenna is installed.',['S9']],
     ['21 April 2022','Shot 192185, a reversed D. Its first wall is the one drawn here.',['S1']],
-    ['2023','Negative triangularity campaign with temporary armour tiles on the lower outer wall.',['S14']]
+    ['2023','Negative triangularity campaign with new water-cooled graphite tiles on the lower outer wall.',['S14']]
   ];
   const RUN_NOTES=[
-    ['The coil currents come from equilibrium files. We rebuilt the magnetic flux at the plasma edge from them, and it matches the published value to within 0.1% of the flux difference between centre and edge.',[d]],
-    ['Shot 192185 mostly rests on the wall: the example calls it limited. Its X-point lies close to the edge, so faint legs are drawn as well.',['S1',a]]
+    ['The coil currents come from equilibrium files. We rebuilt the magnetic flux at the plasma edge from them, the plasma and one ohmic heating current that we fitted. It matches the published value to within 0.2% of the flux difference between centre and edge.',[d]],
+    ['The example labels shot 192185 as limited, which means resting on the wall. In its file the edge passes through the X-point and stays about 4 cm or more from the wall. So the legs are drawn.',['S1',d]]
   ];
 
   const INSTALL={
-    machine:'DIII-D',status:'Reference only',rev:'Study R1',date:'2026-12-25',config:'April 2022',
+    machine:'DIII-D',status:'Reference only',rev:'Study R1',date:'2026-12-28',config:'April 2022',
     note:'The joints and the order of the steps are illustrative. Quantities count what is drawn. No installation procedure was found in the sources opened here.',
     gaps:{
       any:[['Fasteners','Size, grade, number and torque'],['Lifting','Weight, lifting points and clearances'],['Procedure','Approved sequence and acceptance criteria']],
@@ -306,7 +307,7 @@
   const VESSEL_VIEW={label:'Vacuum vessel',parts:['vessel']};
   const IDENTITY={
     name:'DIII-D',model:'April 2022',kind:'Tokamak · DIII-D National Fusion Facility',place:'San Diego, United States',
-    intro:'DIII-D is run by General Atomics in San Diego. Its 18 separate shaping coils lie close to the plasma, so it can test very different plasma shapes. This model shows one state: April 2022, with the first wall of shot 192185. That is after the helicon antenna went in and before the temporary armour of the 2023 campaign. Values from other periods are marked.',
+    intro:'DIII-D is run by General Atomics in San Diego. Its 18 separate shaping coils lie close to the plasma, so it can test very different plasma shapes. This model shows one state: April 2022, with the first wall of shot 192185. That is after the helicon antenna went in and before the new armour tiles of the 2023 campaign. Values from other periods are marked.',
     tags:['S1','S3','S9','S14'],drawing:'-350 -330 700 660',
     line:'DIII-D in April 2022, with its 18 shaping coils.',
     schematic:'Shaping coils, ohmic heating coil, vessel, first wall and both plasma edges come from published files. The toroidal coil was read off a figure. Ports, supports, beam boxes, launchers and fasteners are illustrative.'

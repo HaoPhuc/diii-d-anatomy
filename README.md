@@ -8,7 +8,7 @@ Open **index.html** in a browser with WebGL. No install, build step, account or 
 
 ## What is drawn
 
-One state of the machine: **April 2022**, with the first wall of shot 192185. That is after the helicon antenna went in (early 2020) and before the temporary armour tiles of the 2023 negative triangularity campaign. A value from another period says which period it belongs to.
+One state of the machine: **April 2022**, with the first wall of shot 192185. That is after the helicon antenna went in (early 2020) and before the new armour tiles of the 2023 negative triangularity campaign. A value from another period says which period it belongs to.
 
 The point of this machine is plasma shaping. 18 separate coils sit close to the vessel. The page shows two real plasmas in the same machine:
 
@@ -61,9 +61,9 @@ Where two sources disagree, both are listed and nothing is averaged.
 - **From published files:** corner points of the 18 shaping coils and 122 ohmic heating turns, vessel outline, first wall, both plasma edges and the coil currents.
 - **Read off a figure (±5 cm):** toroidal coil outline and its joints.
 - **From text:** counts, sizes and radii of the control coils, beamline angles, helicon modules, laser radius.
-- **Schematic:** ports and their bolted covers, toroidal bundle width, tile joints and thickness, divertor supports, pump, coil cases and clamps, support frame, beam boxes and their aim, launchers, and the places of coils, launchers and antenna around the ring.
-- **Checked:** the listed coil currents, together with the plasma current, give the published magnetic flux at the plasma edge to within 0.1% of the flux span.
-- Machine angles are drawn clockwise from above, with 0° on the +X axis. That direction is a drawing convention.
+- **Schematic:** ports and their bolted covers, toroidal bundle width, tile joints and thickness, divertor supports, pump, coil cases and clamps, support frame, beam boxes and their aim, launchers, and the places of the in-vessel coils, launchers and antenna around the ring.
+- **Checked:** the listed coil currents, together with the plasma and one fitted ohmic heating current, give the published magnetic flux at the plasma edge to within 0.2% of the flux span.
+- Machine angles run clockwise from above, as in the build report (S3). Putting 0° on the +X axis is a drawing choice.
 
 ## Open data gaps
 
@@ -71,14 +71,13 @@ Where two sources disagree, both are listed and nothing is averaged.
 - Width of the toroidal field coil bundles, and the joint hardware
 - Conductor sizes of the shaping coils
 - Exact position of the in-vessel control coils
-- Places around the ring: control coils, electron cyclotron launchers, helicon antenna, Thomson laser
+- Places around the ring: in-vessel control coils, electron cyclotron launchers, helicon antenna, Thomson laser
 - Beam tangency radii, and size of the beam boxes
 - Cryopump sizes and positions
 - Date the tungsten-coated V-shaped upper slot went in. The wall file of April 2022 shows a flat slot
 - Volume and weight of the vessel
 - Outline and dates of the 2023 armour tiles
 - A triple product for either plasma drawn here
-- Slant of coil F7. The file used here gives 5 cm over its height. The FreeGS code draws a much stronger slant
 - Fasteners, seals, torques and any installation sequence
 
 ## Checks

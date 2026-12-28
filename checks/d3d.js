@@ -25,6 +25,8 @@ ok(D.wall.every(within(D.vv.inner)),'the first wall lies inside the vessel');
 ok(Object.values(D.fcoils).flat().every(p=>!within(D.vv.outer)(p)),'every shaping coil lies outside the vessel');
 const cross=(p)=>{const s=(a,b,c)=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));return p.some((a,i)=>p.some((c,j)=>{if(j<=i+1||(i===0&&j===p.length-1))return false;const b=p[i+1],d=p[(j+1)%p.length];return s(a,b,c)*s(a,b,d)<0&&s(c,d,a)*s(c,d,b)<0}))};
 ok(Object.values(D.tf.outline).every(p=>!cross(p))&&!cross(D.tf.line)&&!cross(D.wall)&&!cross(D.vv.inner)&&!cross(D.vv.outer),'no drawn outline crosses itself');
+ok(of('plasma')[0].children.every(m=>m.userData.colorMat.uniforms.uGlow.value.userData.fits),'the glow map covers the whole edge and both legs');
+ok(of('ccoil').map(p=>360-Math.round(deg(p))).sort((a,b)=>a-b).join()==='19,79,139,199,259,319','control coil sections at the published machine angles');
 // Overview drawing and view controls.
 ok(document.querySelectorAll('#inspBody .winding .limb').length===24&&document.querySelectorAll('#inspBody .winding .bands path').length===36,'the overview drawing shows 24 bundles and 18 coils');
 ok(!A.state.cut&&document.querySelector('#shapeSwitch').hidden,'complete assembly on arrival');
@@ -48,6 +50,7 @@ const state=A.linkOf();document.body.dispatchEvent(new KeyboardEvent('keydown',{
 ok(!A.state.currents&&of('fcoils').every(p=>A.toneOf(p.children[0])==='gold'),'the M key turns the current colours off');
 A.applyLink(state.replace('coils=1','coils=1&shape=nt'));await settle();
 ok(live()==='nt'&&A.state.currents,'a link restores shape and currents');
+A.applyLink('#cut=1&shape=constructor');await settle();ok(live()==='pt','an unknown shape in a link falls back to the D');
 A.setCurrents(false);A.setShape('pt');A.setMode('full');await settle();
 ok(!A.state.cut&&of('tf').every(pc=>pc.children.every(m=>m.visible)),'all coils visible in full mode');
 A.setMode('cut');await settle();

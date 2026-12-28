@@ -55,7 +55,7 @@
     // Loops sized from 5 m of conductor and 1 m2 (S6): 2.0 m by 0.5 m. The place on the cone is an assumption.
     icoil:{od:1.9,first:45,span:51,upper:[[215.6,95],[233.6,50]],lower:[[218.4,95],[237.4,50]]},
     // S3: six sections of about 60 degrees, 1.6 m high, at R 3.2 m. The toroidal places are an assumption.
-    ccoil:{R:320,hz:80,span:58,sec:5,first:45},
+    ccoil:{R:320,hz:80,span:58,sec:5,first:41},
     // Beam boxes at 30, 150, 210 and 330 degrees (S3), machine angles run clockwise from above. The aim is an assumption.
     beam:{Rt:95,s0:415,s1:625,r:105,h:155,split:3},
     beams:[[330,-1,'Beamline 30°'],[210,-1,'Beamline 150°'],[150,1,'Beamline 210°'],[30,-1,'Beamline 330°']],
@@ -448,8 +448,8 @@
       const cs=(z)=>arc(rect(C.R-h,C.R+h,z-h,z+h,.7),-C.span/2,C.span,20),wide=h/C.R/DEG;
       const frame=merge([cs(C.hz),cs(-C.hz),...[-1,1].map(e=>arc(rect(C.R-h,C.R+h,-C.hz+h-.2,C.hz-h+.2),e*(C.span/2-wide)-wide,2*wide,1))]);
       const arms=(a)=>[1,-1].flatMap(s=>[box(256,C.R+h+3,-2,2,Math.min(s*108,s*112),Math.max(s*108,s*112)),box(C.R+h+.2,C.R+h+3,-2,2,Math.min(s*(C.hz-4),s*110),Math.max(s*(C.hz-4),s*110))]).map(g=>g.applyMatrix4(spin(a)));
-      for(let k=0;k<6;k++){const deg=C.first+60*k,pc=piece('ccoil','Coil at '+deg+'°',deg,{dx:470,out:60,front:zone(deg),best:deg===285});
-        add(pc,frame,'teal','Coil frame');add(pc,merge([-15,0,15].flatMap(arms)),'steel2','Support arms')}
+      for(let k=0;k<6;k++){const deg=C.first+60*k,pc=piece('ccoil','Coil at machine angle '+(360-deg)+'°',deg,{dx:470,out:60,front:zone(deg),best:deg===281});
+        add(pc,frame,'teal','Coil frame');add(pc,merge([-11,4,19].flatMap(arms)),'steel2','Support arms')}
     }
 
     // ---------- Structure ----------
@@ -516,9 +516,9 @@
     {
       const X=D.thomson,pc=piece('thomson','Vertical laser path at '+X.deg+'°',X.deg,{dx:70,out:-30,front:zone(X.deg),best:true});
       const rod=(r,z0,z1)=>drum(r,z1-z0,20).rotateX(Math.PI/2).translate(X.r,0,(z0+z1)/2);
-      add(pc,rod(.8,-262,134),'laser','Laser path');
-      add(pc,merge([rod(4,-300,-265.6),rod(6,-284,-280)]),'steel2','Entry tube');
-      add(pc,box(X.r-4,X.r+4,-4,4,134.4,139),'graphite','Beam dump');
+      add(pc,rod(.8,-262,284),'laser','Laser path');
+      add(pc,merge([rod(4,-300,-265.6),rod(6,-284,-280),rod(4,265.6,284)]),'steel2','Entry tube');
+      add(pc,box(X.r-7,X.r+7,-7,7,284,304),'graphite','Beam dump');
     }
 
     // Drop triangles without area, once per shared buffer.

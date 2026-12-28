@@ -104,7 +104,7 @@
     "Triple product": "https://arxiv.org/abs/2505.03834"
   },
   "notes": {
-    "lawson": "Shot 87977, 1997: central ion temperature 18.1 keV, ion density 8.5e19 per cubic metre, confinement time 0.24 s, triple product 3.7e20 keV s per cubic metre (table I of the paper). It is much older than the April 2022 configuration drawn here. The paper marks its confinement time as following another definition.",
+    "lawson": "Shot 87977, 1997: central ion temperature 18.1 keV, ion density 8.5e19 per cubic metre, confinement time 0.24 s, triple product 3.7e20 keV s per cubic metre (table I of the paper). It is much older than the April 2022 configuration drawn here. The paper converted its confinement time from another definition.",
     "field": "The value spherical follows the entries of the other tokamaks in the hub.",
     "accent": "A proposal: vivid green, 11.9:1 on black. The nearest hub colour is 35 away in CIELAB (#a4d65e).",
     "links": "code, href, url and repo are null because nothing has been published. The hub session sets the code, status and links.",
