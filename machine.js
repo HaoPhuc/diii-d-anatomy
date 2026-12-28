@@ -317,7 +317,7 @@
       const core=seq(5,i=>slab(outer,()=>W*(-1+(i+1)/3)-.18,()=>W*(-1+(i+1)/3)+.18));
       const skin=merge(core);
       for(let k=0;k<T.n;k++){
-        const deg=T.first+k*360/T.n,pc=piece('tf','Bundle at '+deg.toFixed(1)+'°',deg,{dx:480,out:60,front:zone(deg),best:k===21});
+        const deg=T.first+k*360/T.n,pc=piece('tf','Bundle at '+deg.toFixed(1)+'°',deg,{dx:400,out:60,front:zone(deg),best:k===21});
         add(pc,solid.inner,'wrap','Inner leg');add(pc,solid.top,'wrap','Top and bottom pieces');
         add(pc,solid.outer,'wrap','Outer leg');add(pc,skin,'graphite','Turn insulation');
       }
@@ -448,7 +448,7 @@
       const cs=(z)=>arc(rect(C.R-h,C.R+h,z-h,z+h,.7),-C.span/2,C.span,20),wide=h/C.R/DEG;
       const frame=merge([cs(C.hz),cs(-C.hz),...[-1,1].map(e=>arc(rect(C.R-h,C.R+h,-C.hz+h-.2,C.hz-h+.2),e*(C.span/2-wide)-wide,2*wide,1))]);
       const arms=(a)=>[1,-1].flatMap(s=>[box(256,C.R+h+3,-2,2,Math.min(s*108,s*112),Math.max(s*108,s*112)),box(C.R+h+.2,C.R+h+3,-2,2,Math.min(s*(C.hz-4),s*110),Math.max(s*(C.hz-4),s*110))]).map(g=>g.applyMatrix4(spin(a)));
-      for(let k=0;k<6;k++){const deg=C.first+60*k,pc=piece('ccoil','Coil at '+deg+'°',deg,{dx:640,out:60,front:zone(deg),best:deg===285});
+      for(let k=0;k<6;k++){const deg=C.first+60*k,pc=piece('ccoil','Coil at '+deg+'°',deg,{dx:470,out:60,front:zone(deg),best:deg===285});
         add(pc,frame,'teal','Coil frame');add(pc,merge([-15,0,15].flatMap(arms)),'steel2','Support arms')}
     }
 
