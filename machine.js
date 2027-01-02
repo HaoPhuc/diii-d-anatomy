@@ -252,12 +252,16 @@
     // ---------- Plasma: two published edges, one shown at a time ----------
     {
       const pc=piece('plasma','Confined volume',0,{lift:40});
+      let inkId;
       for(const [id,P] of Object.entries(D.shapes)){
         const tubes=P.legs.map(l=>arc([...offset(l,P.w,false),...offset(l,-P.w,false).reverse()],0,360,120));
         const line=ccw(P.edge),n=line.length,steps=144,pos=[],idx=[];
         for(let k=0;k<=steps;k++)for(const [r,z] of line){const q=2*Math.PI*k/steps;pos.push(r*Math.cos(q),r*Math.sin(q),z)}
         for(let k=0;k<steps;k++)for(let j=0;j<n;j++){const p=k*n+j,q=k*n+(j+1)%n;idx.push(p,p+n,q,q,p+n,q+n)}
-        tag(pc,paint(merge([geometry(pos,idx),...tubes]),'plasma',{part:'plasma',shape:id}),P.name);
+        const mesh=tag(pc,paint(merge([geometry(pos,idx),...tubes]),'plasma',{part:'plasma'}),P.name);
+        mesh.userData.shape=id;mesh.renderOrder=6;
+        // Only one shape is drawn at a time. Both carry one ink id, so the ink pass treats either as the plasma.
+        inkId??=mesh.userData.inkId;mesh.userData.inkId=inkId;
       }
     }
 
@@ -268,7 +272,8 @@
       const pc=piece('fcoils',name,0,{dz:s*rise,lift:s*45,best:name==='F9A'});
       const c=q.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]);
       for(const [mode,from,len] of [['back',-45,240],['front',195,120]])
-        tag(pc,paint(arc(q,from,len,len/2.5),'gold',{part:'fcoils',coil:name}),'Winding',{mode});
+        // A tone of its own for each winding, so that its colour can show the direction of its current (config.js).
+        tag(pc,paint(arc(q,from,len,len/2.5),'coil'+name,{part:'fcoils'}),'Winding',{mode}).userData.coil=name;
       if(num===6||num===7){
         // Stainless cases that also hold one ohmic heating turn (S4). The plate thickness is an assumption.
         const e=q.map(([r,z])=>[r,z*s]).sort((a,b)=>a[1]-b[1]),lo=e.slice(0,2).sort((a,b)=>a[0]-b[0]),hi=e.slice(2).sort((a,b)=>a[0]-b[0]),t=1.3,g=.3,h=4.6;

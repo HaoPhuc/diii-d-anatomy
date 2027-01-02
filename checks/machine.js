@@ -1,4 +1,5 @@
 // What makes this machine DIII-D: 18 shaping coils close to the vessel, and two published plasma shapes.
+// The switches are its own (config.js), so the checks drive them as a visitor does: by button, key and link.
 await settle();
 const D=MachineGeometry.D,of=id=>A.piecesOf.get(id),mesh=(pc,sub)=>pc.children.find(m=>m.userData.sub===sub);
 const deg=pc=>((pc.parent.rotation.z*180/Math.PI)%360+360)%360;
@@ -25,13 +26,14 @@ ok(D.wall.every(within(D.vv.inner)),'the first wall lies inside the vessel');
 ok(Object.values(D.fcoils).flat().every(p=>!within(D.vv.outer)(p)),'every shaping coil lies outside the vessel');
 const cross=(p)=>{const s=(a,b,c)=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));return p.some((a,i)=>p.some((c,j)=>{if(j<=i+1||(i===0&&j===p.length-1))return false;const b=p[i+1],d=p[(j+1)%p.length];return s(a,b,c)*s(a,b,d)<0&&s(c,d,a)*s(c,d,b)<0}))};
 ok(Object.values(D.tf.outline).every(p=>!cross(p))&&!cross(D.tf.line)&&!cross(D.wall)&&!cross(D.vv.inner)&&!cross(D.vv.outer),'no drawn outline crosses itself');
-ok(of('plasma')[0].children.every(m=>m.userData.colorMat.uniforms.uGlow.value.userData.fits),'the glow map covers the whole edge and both legs');
+ok(['uGlowPt','uGlowNt'].every(u=>A.plasmaUniforms[u].value.userData.fits),'the glow maps cover both edges and all legs');
 ok(of('ccoil').map(p=>360-Math.round(deg(p))).sort((a,b)=>a-b).join()==='19,79,139,199,259,319','control coil sections at the published machine angles');
 // Overview drawing and view controls.
 ok(document.querySelectorAll('#inspBody .winding .limb').length===24&&document.querySelectorAll('#inspBody .winding .bands path').length===36,'the overview drawing shows 24 bundles and 18 coils');
 ok(!A.state.cut&&document.querySelector('#shapeSwitch').hidden,'complete assembly on arrival');
 document.querySelector('#bCut').click();await settle();
 ok(A.state.cut&&of('vessel').filter(p=>!p.children[0].visible).length===2,'the cutaway opens two of six vessel sectors');
+ok(document.querySelector('#shapeSwitch [data-shape=pt]').getAttribute('aria-pressed')==='true'&&document.querySelector('#coilSwitch').getAttribute('aria-checked')==='false','the switches show the D and no currents on a first visit');
 document.querySelector('#plasmaSwitch').click();await settle();
 ok(!A.state.plasma&&of('plasma')[0].children.every(m=>!m.visible)&&location.hash.includes('plasma=0'),'plasma switch uncovers the wall and updates the link');
 document.querySelector('#plasmaSwitch').click();
@@ -40,25 +42,34 @@ const live=()=>of('plasma')[0].children.filter(m=>m.visible).map(m=>m.userData.s
 await settle();ok(live()==='pt','the D shape shows first');
 document.querySelector('#shapeSwitch [data-shape=nt]').click();await settle();
 ok(live()==='nt'&&location.hash.includes('shape=nt'),'the switch turns the D around and updates the link');
+// Pointing at the plasma names the shape on screen, not the hidden one.
+const named=()=>{const r=document.querySelector('canvas').getBoundingClientRect(),s=new Set();for(let y=r.top+6;y<r.bottom;y+=8)for(let x=r.left+6;x<r.right;x+=8){const h=A.pickAt(x,y,true);if(h?.part==='plasma')s.add(h.sub)}return [...s].join()};
+ok(named()===D.shapes.nt.name,'pointing at the reversed D names it: '+named());
 // The colours of the coils follow the listed currents.
 document.querySelector('#coilSwitch').click();await settle();
-const tones=(id)=>of('fcoils').every(p=>p.children.filter(m=>m.userData.coil).every(m=>A.toneOf(m)===(Math.abs(D.shapes[id].coils[p.userData.label])<5?'idle':D.shapes[id].coils[p.userData.label]>0?'pull':'push')));
-ok(A.state.currents&&tones('nt')&&location.hash.includes('coils=1'),'coil colours follow the currents of the reversed D');
+const hex=m=>m.userData.colorMat.uniforms.uColor.value.getHexString(),as=c=>new THREE.Color(c).getHexString(),CURRENT={pull:'#e9cf4f',push:'#3f86dc',idle:'#7d8794'};
+const side=i=>Math.abs(i)<5?'idle':i>0?'pull':'push',windings=p=>p.children.filter(m=>m.userData.coil);
+const tones=(id)=>of('fcoils').every(p=>windings(p).every(m=>hex(m)===as(CURRENT[side(D.shapes[id].coils[p.userData.label])])));
+const gold=()=>of('fcoils').every(p=>windings(p).every(m=>hex(m)===as('#d9a441')));
+const on=()=>document.querySelector('#coilSwitch').getAttribute('aria-checked')==='true';
+ok(on()&&tones('nt')&&location.hash.includes('coils=1'),'coil colours follow the currents of the reversed D');
 document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'d',bubbles:true}));await settle();
 ok(live()==='pt'&&tones('pt'),'the D key switches the shape and the coil colours');
 const state=A.linkOf();document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'m',bubbles:true}));await settle();
-ok(!A.state.currents&&of('fcoils').every(p=>A.toneOf(p.children[0])==='gold'),'the M key turns the current colours off');
+ok(gold()&&!location.hash.includes('coils=1'),'the M key turns the current colours off');
 A.applyLink(state.replace('coils=1','coils=1&shape=nt'));await settle();
-ok(live()==='nt'&&A.state.currents,'a link restores shape and currents');
+ok(live()==='nt'&&tones('nt'),'a link restores shape and currents');
 A.applyLink('#cut=1&shape=constructor');await settle();ok(live()==='pt','an unknown shape in a link falls back to the D');
-A.setCurrents(false);A.setShape('pt');A.setMode('full');await settle();
+A.applyLink('#cut=0');await settle();
 ok(!A.state.cut&&of('tf').every(pc=>pc.children.every(m=>m.visible)),'all coils visible in full mode');
 A.setMode('cut');await settle();
 const before=A.linkOf().split('view=')[1];
 A.select('lowerDivertor',of('lowerDivertor')[2]);await settle();
 ok(A.linkOf().split('view=')[1]===before,'selection leaves the camera unchanged');
-A.openExample();await settle();
-ok(A.state.cut&&A.state.currents&&live()==='nt','the worked example shows the reversed D with its currents');
+A.select(null);await settle();
+const example=()=>document.querySelector('#inspBody a.viewport-link');
+example().click();await settle();
+ok(!A.iso.part&&A.state.cut&&tones('nt')&&live()==='nt','the worked example shows the reversed D with its currents');
 const fig=document.querySelector('#inspBody .shape-figure');
 ok(fig?.querySelectorAll('.coil').length===18&&fig.querySelectorAll('.coil text').length===18,'the figure names 18 coils with their currents');
 const texts=[...fig.querySelectorAll('text')].map(t=>t.getBoundingClientRect()),box=fig.querySelector('svg').getBoundingClientRect();
@@ -81,5 +92,19 @@ ok(document.querySelectorAll('#inspBody dl.history dt').length===A.docs.HISTORY.
 ok([...document.querySelectorAll('#inspBody dl.history dd')].every(d=>d.querySelector('.chip')),'every history line carries a source');
 A.showPane('chart');
 ok(document.querySelectorAll('#inspBody .lawson .pt.own').length===1&&/1997/.test(document.querySelector('#inspBody').textContent),'the chart marks one DIII-D point with its year');
-A.showPane('run');A.openExample();await settle();
+A.showPane('machine');await settle();example().click();await settle();
+ok(A.state.cut&&document.querySelector('#inspBody .shape-figure')&&document.querySelector('#coilSwitch').getAttribute('aria-checked')==='true','the example opens the run guide with the figure');
+for(const t of ['greyscale','blueprint','dark','lab']){A.setTheme(t);await settle();const by={};for(const p of of('fcoils'))by[side(D.shapes.nt.coils[p.userData.label])]=hex(windings(p)[0]);ok(by.pull!==by.push,t+': the two current directions have different colours');
+ if(t==='dark')ok(of('fcoils').filter(p=>side(D.shapes.nt.coils[p.userData.label])!=='idle').every(p=>windings(p)[0].userData.colorMat.blending===1),'dark: coils that carry a current are drawn solid')}
+// The record's button for the worked example, and the setting that turns the letter keys off (WCAG 2.1.4).
+A.applyLink('#cut=1&theme=lab');await settle();
+A.select('plasma');await settle();
+[...document.querySelectorAll('#record button.primary')].find(b=>b.textContent===A.docs.EXAMPLE.button).click();await settle();
+ok(!A.iso.part&&on()&&live()==='nt'&&tones('nt'),'the button in the plasma record turns the D around');
+const letters=async()=>{document.querySelector('#bSettings').click();await settle();[...document.querySelectorAll('#dialog label')].find(l=>l.textContent.trim()==='Single-letter shortcuts').querySelector('input').click();document.querySelector('#closeDialog').click();await settle()};
+const key=async k=>{document.body.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));await settle()};
+await letters();await key('d');await key('m');
+ok(live()==='nt'&&on(),'with letter shortcuts off, D and M do nothing');
+await letters();await key('d');await key('m');
+ok(live()==='pt'&&!on()&&gold(),'with letter shortcuts on again, D and M work');
 return out;

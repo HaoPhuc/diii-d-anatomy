@@ -1,1 +1,0 @@
-{"home":"","cutaway":"document.querySelector('#bCut').click()","inspect":"A.inspect('ports')","apart":"A.setApart(true)","shape":"A.endInspect();A.openExample()","coils":"A.inspect('fcoils')","run":"A.endInspect();A.showPane('run')"}

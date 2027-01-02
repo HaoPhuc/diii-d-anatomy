@@ -1,0 +1,40 @@
+/* Styles only DIII-D needs: the shape and current switches beside Plasma, and the shaping figure. */
+:is(#coilSwitch,#shapeSwitch button){padding:0 10px;border:0;border-radius:7px;background:none;color:var(--muted)}
+#shapeSwitch button[aria-pressed=true]{color:#ffb4d7;background:#f6509e22}
+#coilSwitch[aria-checked=true]{color:#f3dc77;background:#e9cf4f22}
+#shapeSwitch{display:inline-flex;gap:2px}
+#shapeSwitch[hidden]{display:none}
+#shapeSwitch button{font:600 14px/1 var(--sans);padding:0 9px;min-width:36px}
+#card :is(#coilSwitch,#shapeSwitch button){min-height:32px}
+#card #toolbar :is(#coilSwitch,#shapeSwitch button){cursor:pointer}
+@media(pointer:coarse){#card :is(#coilSwitch,#shapeSwitch button){min-height:44px!important}}
+:root.greyscale #shapeSwitch button[aria-pressed=true]{color:#60143b;background:#ffcae2}
+:root.greyscale #coilSwitch[aria-checked=true]{color:#3d3200;background:#f3dc77}
+:root.blueprint :is(#shapeSwitch button[aria-pressed=true],#coilSwitch[aria-checked=true]){color:#eef4ff;background:#ffffff28}
+:root.holo #shapeSwitch button[aria-pressed=true]{color:#ffd4f0;background:#e84fa038}
+:root.holo #coilSwitch[aria-checked=true]{color:#e4eef7;background:#ffffff2e}
+
+/* Shaping figure in the Run guide and the coil and plasma records */
+.shape-figure{margin:10px 0 16px;--pull:#e9cf4f;--push:#3f86dc;--idle:#7d8794;--plasma:#f6509e}
+.greyscale .shape-figure{--pull:#f4f4f2;--push:#6c6c68;--idle:#9b9b97}
+.blueprint .shape-figure{--pull:#eef4ff;--push:#0d2f55;--idle:#7fa3cf;--plasma:#eef4ff}
+.holo .shape-figure{--pull:#ffc21f;--push:#2a62ff;--idle:#6f8296}
+.shape-figure .shape-pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#inspBody .shape-figure .shape-pick button{min-height:36px;padding:6px 8px}
+@media(pointer:coarse){#inspBody .shape-figure .shape-pick button{min-height:44px}}
+#inspBody .shape-figure .shape-pick button[aria-pressed=true]{color:var(--hi-text,var(--hi));background:var(--hi-tint,#ffffff14);border-color:var(--hi-line,var(--hi))}
+.shape-figure svg{display:block;width:100%;height:auto;margin:8px 0 4px}
+.shape-figure path{fill:none;stroke-linejoin:round}
+.shape-figure .skin{fill:var(--muted);fill-rule:evenodd;opacity:.75}
+.shape-figure .tile{stroke:var(--muted);stroke-width:1.4}
+.shape-figure .other{stroke:var(--plasma);stroke-width:1.2;stroke-dasharray:4 4;opacity:.75}
+.shape-figure .edge{stroke:var(--plasma);stroke-width:2.2;fill:var(--plasma);fill-opacity:.2}
+.shape-figure .leg{stroke:var(--plasma);stroke-width:1.8}
+.shape-figure .coil path{stroke:var(--ink);stroke-width:.7}
+.shape-figure .coil.pull path,.shape-key .pull{fill:var(--pull);background:var(--pull)}
+.shape-figure .coil.push path,.shape-key .push{fill:var(--push);background:var(--push)}
+.shape-figure .coil.idle path,.shape-key .idle{fill:var(--idle);background:var(--idle)}
+.shape-figure text{font:500 12px/1 var(--sans);fill:var(--ink)}
+.shape-figure .shape-key{font-size:12px;line-height:1.5;color:var(--muted);margin:4px 0 8px}
+.shape-key i{display:inline-block;width:11px;height:11px;border-radius:2px;border:1px solid var(--ink);vertical-align:-1px;margin-right:3px}
+.shape-figure .shape-text{margin:0}
