@@ -269,8 +269,8 @@
   const RUN=[
     {title:'Charge the magnets',text:'Up to 126 kA flows through 144 copper turns. The field reaches 2.2 T at a radius of 1.66 m.',tags:['S3'],go:'part',part:'tf',parts:['tf']},
     {title:'Start the current',text:'The changing current in the ohmic heating coil drives the plasma current, like the primary of a transformer.',tags:['S3'],go:'part',part:'ecoil',piece:'Solenoid',parts:['ecoil','plasma']},
-    {title:'Make the D shape',text:'F8B and F4B pull the lower X-point towards the centre post. The outer coils F6 and F7 push the edge inwards.',tags:['S2',d],go:'shape',shape:'pt',parts:['fcoils','plasma']},
-    {title:'Or turn the D around',text:'F9A and F9B switch to more than 230 kA-turns with the plasma current. The top and bottom of the plasma move outwards.',tags:['S1',d],go:'shape',shape:'nt',parts:['fcoils','plasma']},
+    {title:'Make the D shape',text:'F8B and F4B pull the lower X-point towards the centre post. The outer coils F6 and F7 push the edge inwards.',tags:['S2',d],go:'machine',shape:'pt',parts:['fcoils','plasma']},
+    {title:'Or turn the D around',text:'F9A and F9B switch to more than 230 kA-turns with the plasma current. The top and bottom of the plasma move outwards.',tags:['S1',d],go:'machine',shape:'nt',parts:['fcoils','plasma']},
     {title:'Heat it',text:'Four beam boxes heat the plasma. Microwaves and helicon waves add heat and drive current.',tags:['S3','S8','S10'],go:'part',part:'nbi',parts:['nbi','ec','helicon']},
     {title:'Take the exhaust',text:'Field lines lead the exhaust to graphite tiles. A cold pump under the shelf removes gas.',tags:['S1','S12'],go:'part',part:'lowerDivertor',parts:['lowerDivertor']}
   ];
@@ -316,5 +316,6 @@
   const spec=(id,key)=>PARTS.find(p=>p.id===id).specs.find(r=>r[0]===key);
   const HEADLINE=[['fcoils','Coils','Shaping coils'],['plasma','Major radius','Major radius'],['tf','Field at 1.66 m','Field'],['plasma','Highest current by 1988','Highest current by 1988']]
     .map(([id,key,label])=>[label,spec(id,key)[1],spec(id,key)[2]]);
-  root.MACHINE_DOCS={VESSEL_VIEW,IDENTITY,EXAMPLE,HEADLINE,RUN_LEAD,RUN,HISTORY,RUN_NOTES,SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN,LAWSON,INSTALL};
+  const HELP=[['Change the plasma shape','In Cutaway, δ+ and δ− switch between two published plasma edges (D). Currents (M) colours the 18 shaping coils by the direction of their current. The Run guide draws both in cross-section, with the current in every coil.']];
+  root.MACHINE_DOCS={VESSEL_VIEW,IDENTITY,EXAMPLE,HEADLINE,RUN_LEAD,RUN,HISTORY,RUN_NOTES,SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN,LAWSON,INSTALL,HELP};
 })(globalThis);
